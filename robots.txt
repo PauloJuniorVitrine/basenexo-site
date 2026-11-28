@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.basenexo.com.br/sitemap.xml
+Sitemap: https://blog.basenexo.com.br/sitemap.xml

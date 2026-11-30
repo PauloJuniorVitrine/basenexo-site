@@ -5,23 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termos de uso · Base Nexo</title>
 <meta name="description" content="Regras de uso das listas da Base Nexo, garantia, troca e reembolso.">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#1e1b22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --tinta:#14213d; --texto:#2b2f36; --fraco:#5d6470; --fundo:#fbfaf7; --linha:#e4e1d9; --acento:#1f4e78; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tinta:#f1efe9; --texto:#d9d6cf; --fraco:#a3a09a; --fundo:#15171b; --linha:#2c2f35; --acento:#8ab4e0; } }
-  :root[data-theme="dark"] { --tinta:#f1efe9; --texto:#d9d6cf; --fraco:#a3a09a; --fundo:#15171b; --linha:#2c2f35; --acento:#8ab4e0; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.65 Inter, system-ui, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 72px; }
-  a { color: var(--acento); }
-  h1 { color:var(--tinta); font-size: 1.9rem; line-height:1.2; margin: 0 0 6px; }
-  h2 { color:var(--tinta); font-size: 1.15rem; margin: 32px 0 6px; }
-  .data { color: var(--fraco); margin-bottom: 28px; }
-  nav { margin-bottom: 28px; }
+  /* marca Base Nexo (manual de marca) */
+  :root{--coral:#e8452c;--coral-acao:#c63a22;--coral-fundo:#fde6df;--grafite:#1e1b22;--superficie:#fbf7f4;--superficie-elevada:#ffffff;
+        --tinta:#1e1b22;--tinta-suave:#57505c;--linha:#eadfd8;
+        --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--superficie);color:var(--tinta);font:17px/1.7 var(--texto);-webkit-font-smoothing:antialiased}
+  header{background:rgba(251,247,244,.92);border-bottom:1px solid var(--linha)}
+  .bar{max-width:820px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .bar img{height:30px;width:auto;display:block}
+  .bar a.voltar{font-size:15px;font-weight:600;color:var(--coral-acao);text-decoration:none}
+  .bar a.voltar:hover{text-decoration:underline}
+  main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+  main > nav{display:none}
+  a{color:var(--coral-acao)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+  h2{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.25;margin:40px 0 8px;letter-spacing:-.01em}
+  p{margin:0 0 14px;color:var(--tinta-suave)}
+  li{color:var(--tinta-suave);margin:6px 0}
+  b,strong{color:var(--tinta)}
+  .data{color:var(--tinta-suave);font-size:15px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--linha)}
+  .caixa{border:1px solid var(--linha);border-left:0;border-radius:12px;padding:18px 20px;margin:22px 0;background:var(--superficie-elevada);color:var(--tinta)}
+  code{font-size:.92em;background:var(--coral-fundo);padding:1px 6px;border-radius:6px}
+  footer{border-top:1px solid var(--linha);padding:32px 20px 44px;text-align:center;font-size:14px;color:var(--tinta-suave)}
+  footer a{color:var(--tinta-suave)}
+  :focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:4px}
 </style>
 </head>
 <body>
+<header><div class="bar"><a href="./" aria-label="Base Nexo, página inicial"><img src="img/logo-horizontal.svg" alt="Base Nexo" width="168" height="30"></a><a class="voltar" href="./">Voltar ao site</a></div></header>
 <main>
   <nav><a href="./">← Base Nexo</a></nav>
   <h1>Termos de uso</h1>
@@ -61,5 +80,7 @@
   <h2>Foro</h2>
   <p>Fica eleito o foro do domicílio do consumidor, quando a compra for de consumo, ou o de São Luís/MA nos demais casos.</p>
 </main>
+<footer>Base Nexo · José Paulo de Almeida Rabelo Junior · MEI · CNPJ 67.720.152/0001-30 · São Luís, MA<br>
+<a href="privacidade.html">Privacidade e LGPD</a> · <a href="termos.html">Termos de uso</a> · basenexo2@gmail.com</footer>
 </body>
 </html>

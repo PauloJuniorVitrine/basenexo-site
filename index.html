@@ -1,280 +1,316 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="no-js">
+<html lang="pt-BR" class="no-js" data-whats="breve">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Base Nexo — listas de empresas com telefone e e-mail (base CNPJ)</title>
-<meta name="description" content="Listas de empresas ativas com nome, CNPJ, telefone, e-mail, endereço e CNAE, extraídas da base pública de CNPJ da Receita Federal. Filtre por cidade, segmento e porte. Amostra grátis de 20 leads.">
-<meta property="og:title" content="Base Nexo — listas de empresas com telefone e e-mail">
-<meta property="og:description" content="Dados abertos da Receita Federal, filtrados por cidade, segmento e porte. Entrega em Excel e CSV. Amostra grátis.">
+<title>Base Nexo — listas de empresas prontas para prospectar</title>
+<meta name="description" content="Listas de empresas ativas da base oficial da Receita Federal, sem repetidas e sem o contato do contador. Escolha o segmento e a cidade e receba no seu e-mail hoje. Amostra grátis de 20 empresas.">
+<meta property="og:title" content="Base Nexo — listas de empresas prontas para prospectar">
+<meta property="og:description" content="Base oficial da Receita, contador fora, pronta para prospectar. Amostra grátis de 20 empresas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://basenexo.com.br/">
+<meta property="og:image" content="https://basenexo.com.br/img/compartilhar.png">
+<meta name="theme-color" content="#1e1b22">
 <link rel="canonical" href="https://basenexo.com.br/">
 <link rel="alternate" hreflang="pt-BR" href="https://basenexo.com.br/">
 <link rel="alternate" hreflang="en" href="https://basenexo.com.br/us/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312100E'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23D6441B'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%23F6F3EC'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%23F6F3EC'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23F6F3EC'/%3E%3C/svg%3E">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Marca Base Nexo (manual de marca): 60% superficie, 25% tinta/grafite, 10% coral, 5% verde.
+     coral = grafismos e titulos grandes; coral-acao = botoes e links (contraste para texto). */
   :root{
-    --paper:#F6F3EC;
-    --paper-2:#EFEAE0;
-    --ink:#12100E;
-    --ink-soft:#514B43;
-    --ink-faint:#8A8377;
-    --line:#D8D0C0;
-    --accent:#D6441B;
-    --accent-dark:#A93313;
-    --green:#1E4A38;
-    --radius:2px;
+    --coral:#e8452c; --coral-acao:#c63a22; --coral-acao-hover:#a92f1b; --coral-claro:#ffb4a2; --coral-fundo:#fde6df;
+    --grafite:#1e1b22; --neve:#fbf7f4;
+    --superficie:#fbf7f4; --superficie-elevada:#ffffff;
+    --tinta:#1e1b22; --tinta-suave:#57505c; --linha:#eadfd8; --linha-campo:#8b8290;
+    --verde:#1a7a50; --verde-fundo:#e3f3ea;
+    --neve-suave:#c9c1c6;               /* texto de apoio sobre grafite (8,6:1) */
+    --raio-p:6px; --raio-m:12px; --raio-g:24px;
+    --sombra:0 1px 2px rgba(30,27,34,.06), 0 8px 24px rgba(30,27,34,.06);
     --max:1180px;
-    --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --serif:"Fraunces",Georgia,serif;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+    --texto:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --dados:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:var(--sans);font-size:17px;line-height:1.6;
-    font-feature-settings:"kern" 1,"liga" 1;
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
-    mix-blend-mode:multiply;
-  }
+  body{margin:0;background:var(--superficie);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   a{color:inherit}
-  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.04}
+  h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:-.015em;text-wrap:balance}
   p{margin:0}
-  .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+  .rotulo{font-family:var(--dados);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+  :focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:4px}
+  .escuro :focus-visible{outline-color:var(--coral-claro)}
 
-  /* ---------- header ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
-  .mark{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
-  .mark .glyph{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
-  .mark .glyph i{background:var(--ink);display:block}
-  .mark .glyph i:first-child{background:var(--accent)}
-  .mark span{font-family:var(--serif);font-size:19px;font-weight:600}
-  nav{display:flex;align-items:center;gap:26px}
-  nav a{font-size:14.5px;text-decoration:none;color:var(--ink-soft);transition:color .2s}
-  nav a:hover{color:var(--ink)}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    font-family:var(--sans);font-size:15px;font-weight:500;text-decoration:none;
-    padding:13px 22px;border:1px solid var(--ink);border-radius:var(--radius);
-    background:var(--ink);color:var(--paper);cursor:pointer;
-    transition:transform .18s ease,background .18s ease,color .18s ease;
-  }
-  .btn:hover{transform:translateY(-1px);background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-  .btn-ghost:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
-  .btn-sm{padding:10px 16px;font-size:14px}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  /* ---------- botoes ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--texto);font-size:16px;font-weight:600;text-decoration:none;
+       padding:14px 22px;border:1.5px solid var(--coral-acao);border-radius:var(--raio-m);background:var(--coral-acao);color:#fff;cursor:pointer;
+       transition:background .18s ease,border-color .18s ease,transform .18s ease}
+  .btn:hover{background:var(--coral-acao-hover);border-color:var(--coral-acao-hover);transform:translateY(-1px)}
+  .btn-contorno{background:transparent;color:var(--tinta);border-color:var(--linha-campo)}
+  .btn-contorno:hover{background:var(--superficie-elevada);border-color:var(--tinta);color:var(--tinta)}
+  .btn-sm{padding:10px 16px;font-size:14.5px}
+  .btn svg{width:16px;height:16px;flex:none}
 
-  /* ---------- hero ---------- */
-  .hero{padding:76px 0 0;border-bottom:1px solid var(--line);position:relative;z-index:2}
-  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:64px;align-items:start}
-  .kicker{display:flex;align-items:center;gap:12px;color:var(--ink-faint);margin-bottom:26px}
-  .kicker .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex:none}
-  h1{font-size:clamp(40px,5.4vw,68px);font-variation-settings:"SOFT" 0,"WONK" 1}
-  h1 em{font-style:italic;color:var(--accent);font-weight:400}
-  .lede{margin-top:26px;font-size:19px;line-height:1.62;color:var(--ink-soft);max-width:34em}
+  /* ---------- topo ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,244,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .logo{display:flex;align-items:center;flex:none}
+  .logo img{height:34px;width:auto;display:block}
+  nav.links{display:flex;align-items:center;gap:26px}
+  nav.links a{font-size:15px;font-weight:500;text-decoration:none;color:var(--tinta-suave);transition:color .2s}
+  nav.links a:hover{color:var(--tinta)}
+  .mais{position:relative}
+  .mais summary{list-style:none;cursor:pointer;font-size:15px;font-weight:500;color:var(--tinta-suave)}
+  .mais summary::-webkit-details-marker{display:none}
+  .mais[open] summary{color:var(--tinta)}
+  .mais div{position:absolute;right:0;top:34px;min-width:260px;background:var(--superficie-elevada);border:1px solid var(--linha);border-radius:var(--raio-m);box-shadow:var(--sombra);padding:8px;display:grid}
+  .mais div a{padding:9px 12px;border-radius:var(--raio-p);font-size:14.5px}
+  .mais div a:hover{background:var(--superficie)}
+
+  /* ---------- abertura ---------- */
+  .hero{position:relative;padding:72px 0 0;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .selo-base{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
+  .selo-base i{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
+  h1{font-size:clamp(40px,5.4vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+  h1 .destaque{color:var(--coral)}
+  .lede{margin-top:24px;font-size:19.5px;line-height:1.6;color:var(--tinta-suave);max-width:33em}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .micro{margin-top:20px;display:flex;flex-wrap:wrap;gap:18px;color:var(--ink-faint);font-size:13px}
-  .micro span{display:flex;align-items:center;gap:7px}
-  .micro svg{width:13px;height:13px;stroke:var(--green);fill:none;stroke-width:2.2;flex:none}
+  .confianca{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--tinta-suave);font-size:14px}
+  .confianca span{display:flex;align-items:center;gap:7px}
+  .confianca svg{width:15px;height:15px;stroke:var(--verde);fill:none;stroke-width:2.4;flex:none}
 
-  /* ---------- sample card ---------- */
-  .card-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .card{
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:0 1px 0 var(--line), 0 22px 44px -30px rgba(18,16,14,.5);
-    position:relative;overflow:hidden;
-  }
-  .card-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--paper-2)}
-  .card-head .mono{color:var(--ink-faint);font-size:10.5px}
-  .badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;padding:4px 8px;border-radius:1px}
-  table.sample{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px}
-  table.sample th{text-align:left;font-weight:500;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;font-size:9.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FCFBF7}
-  table.sample td{padding:11px 12px;border-bottom:1px solid #F0EBE0;white-space:nowrap;color:var(--ink)}
-  table.sample tr:last-child td{border-bottom:none}
-  table.sample td.muted{color:var(--ink-faint)}
-  .card-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#FCFBF7}
-  .card-foot span{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em}
-  .card-note{margin-top:14px;font-size:13px;color:var(--ink-faint);text-align:right;font-family:var(--mono);letter-spacing:.02em}
+  /* a "foto" da marca: a propria lista */
+  .lista{position:relative}
+  .lista::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--coral);right:-46px;top:-58px;z-index:0}
+  .cartao{position:relative;z-index:1;background:var(--superficie-elevada);border:1px solid var(--linha);border-radius:var(--raio-m);box-shadow:var(--sombra);overflow:hidden}
+  .cartao-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--linha)}
+  .cartao-topo b{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .exemplo{font-family:var(--dados);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);border:1px solid var(--linha);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .rolagem{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.amostra{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.amostra th{font-family:var(--dados);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);text-align:left;padding:10px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+  table.amostra td{padding:12px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+  table.amostra tr:last-child td{border-bottom:none}
+  table.amostra td.dado{font-family:var(--dados);font-size:12.5px;color:var(--tinta-suave)}
+  table.amostra tr.marcada td{background:var(--coral-fundo)}
+  .ok{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--verde);background:var(--verde-fundo);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .cartao-pe{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--linha);font-family:var(--dados);font-size:11.5px;color:var(--tinta-suave)}
 
-  /* ---------- stats band ---------- */
-  .stats{background:var(--ink);color:var(--paper);position:relative;z-index:2;margin-top:64px}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .stat{padding:38px 26px;border-left:1px solid rgba(246,243,236,.14)}
-  .stat:first-child{border-left:none;padding-left:0}
-  .stat b{display:block;font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1}
-  .stat small{display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9A29A}
-  .stat em{color:var(--accent);font-style:normal}
+  /* numeros da base */
+  .numeros{margin-top:72px;background:var(--grafite);color:var(--neve)}
+  .numeros-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .numero{padding:36px 26px;border-left:1px solid rgba(251,247,244,.14)}
+  .numero:first-child{border-left:none;padding-left:0}
+  .numero b{display:block;font-family:var(--display);font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .numero b em{font-style:normal;color:var(--coral-claro)}
+  .numero small{display:block;margin-top:10px;font-family:var(--dados);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--neve-suave)}
 
-  /* ---------- sections ---------- */
-  section{padding:92px 0;position:relative;z-index:2}
-  .sec-head{display:grid;grid-template-columns:110px 1fr;gap:28px;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:52px}
-  .sec-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);padding-top:9px}
-  h2{font-size:clamp(29px,3.6vw,46px);max-width:22ch}
-  .sec-sub{margin-top:16px;color:var(--ink-soft);max-width:52ch;font-size:17px}
+  /* ---------- secoes ---------- */
+  section{padding:96px 0;position:relative}
+  .cabeca{max-width:760px;margin-bottom:48px}
+  .cabeca .rotulo{display:block;margin-bottom:14px}
+  h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800}
+  .sub{margin-top:16px;color:var(--tinta-suave);font-size:18px;max-width:56ch}
 
-  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .three article{background:var(--paper);padding:30px 26px 34px}
-  .three h3{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:10px}
-  .three p{font-size:15.5px;color:var(--ink-soft)}
-  .three .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:18px}
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tres article{background:var(--superficie-elevada);border:1px solid var(--linha);border-radius:var(--raio-m);padding:28px 26px}
+  .tres h3{font-size:20px;font-weight:700;line-height:1.25;margin-bottom:10px}
+  .tres p{font-size:16px;color:var(--tinta-suave)}
+  .tres .icone{width:40px;height:40px;border-radius:10px;background:var(--coral-fundo);display:grid;place-items:center;margin-bottom:18px}
+  .tres .icone svg{width:20px;height:20px;stroke:var(--coral-acao);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
-  .step{position:relative;padding-top:26px;border-top:2px solid var(--ink)}
-  .step .big{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--accent);display:block;margin-bottom:12px}
-  .step h3{font-family:var(--sans);font-size:18px;font-weight:600;margin-bottom:9px;letter-spacing:-.01em}
-  .step p{font-size:15.5px;color:var(--ink-soft)}
+  /* passo a passo: a rota de pontos ligados (grafismo da marca) */
+  .rota{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .rota::before{content:"";position:absolute;left:14px;right:calc(33.33% - 14px);top:14px;height:6px;border-radius:6px;background:var(--grafite)}
+  .passo{position:relative}
+  .passo .ponto{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 6px var(--superficie);display:block;margin-bottom:26px}
+  .passo .rotulo{display:block;margin-bottom:8px}
+  .passo h3{font-size:22px;font-weight:700;margin-bottom:8px}
+  .passo p{font-size:16px;color:var(--tinta-suave)}
 
-  /* fields */
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-  .field-group{background:var(--paper);padding:28px 26px}
-  .field-group h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px}
-  .field-group ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .field-group li{display:flex;align-items:baseline;gap:10px;font-size:15.5px}
-  .field-group li::before{content:"";width:5px;height:5px;background:var(--accent);flex:none;transform:translateY(-3px)}
-  .field-group li code{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-left:auto}
-  .deliver{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .deliver div{padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--green)}
-  .deliver strong{display:block;font-size:15.5px;margin-bottom:4px}
-  .deliver span{font-size:14px;color:var(--ink-soft)}
+  /* o que vem */
+  #dados{background:var(--superficie-elevada);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .campos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .grupo{border:1px solid var(--linha);border-radius:var(--raio-m);padding:24px 22px;background:var(--superficie)}
+  .grupo h3{font-size:18px;font-weight:700;margin-bottom:6px}
+  .grupo .rotulo{display:block;margin-bottom:16px;font-size:10.5px}
+  .grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .grupo li{display:flex;align-items:baseline;gap:9px;font-size:15px}
+  .grupo li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);flex:none;transform:translateY(-2px)}
+  .grupo.extra{background:var(--grafite);color:var(--neve);border-color:var(--grafite)}
+  .grupo.extra .rotulo{color:var(--neve-suave)}
+  .formato{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .formato div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--tinta-suave)}
+  .formato strong{display:block;color:var(--tinta);font-size:16px}
+  .formato svg{width:22px;height:22px;flex:none;stroke:var(--verde);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 
-  /* pricing */
-  #precos{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-  .plan{background:var(--paper);border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;border-radius:var(--radius);transition:transform .2s ease,box-shadow .2s ease}
-  .plan:hover{transform:translateY(-3px);box-shadow:0 20px 40px -32px rgba(18,16,14,.7)}
-  .plan.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .plan .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;justify-content:space-between}
-  .plan.dark .tag{color:#FF7A4D}
-  .plan h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;color:inherit;margin-bottom:6px}
-  .plan .qty{font-size:14px;color:var(--ink-faint);margin-bottom:24px}
-  .plan.dark .qty{color:#A9A29A}
-  .price{font-family:var(--serif);font-size:42px;font-weight:500;letter-spacing:-.03em;line-height:1}
-  .price sup{font-size:19px;font-weight:400;vertical-align:super;margin-right:2px}
-  .per{font-size:13px;color:var(--ink-faint);margin-top:6px}
-  .plan.dark .per{color:#A9A29A}
-  .plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:14.5px}
-  .plan li{display:flex;gap:9px;align-items:flex-start;color:var(--ink-soft)}
-  .plan.dark li{color:#CFC9C0}
-  .plan li svg{width:14px;height:14px;flex:none;margin-top:4px;stroke:var(--green);fill:none;stroke-width:2.4}
-  .plan.dark li svg{stroke:#7FD3A9}
+  /* precos */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{background:var(--superficie-elevada);border:1px solid var(--linha);border-radius:var(--raio-m);padding:30px 26px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+  .plan:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+  .plan.dark{background:var(--grafite);color:var(--neve);border-color:var(--grafite);box-shadow:var(--sombra)}
+  .plan .tag{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .plan .tag span{font-family:var(--dados);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--linha);color:var(--tinta-suave)}
+  .plan.dark .tag span{border-color:transparent;background:var(--coral);color:#fff}
+  .plan.dark .tag span + span{background:transparent;border-color:rgba(251,247,244,.3);color:var(--neve)}
+  .plan h3{font-size:22px;font-weight:700;margin-bottom:4px}
+  .plan .qty{font-size:14.5px;color:var(--tinta-suave);margin-bottom:22px}
+  .plan.dark .qty{color:var(--neve-suave)}
+  .price{font-family:var(--display);font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price sup{font-size:20px;font-weight:700;vertical-align:super;margin-right:3px;letter-spacing:0}
+  .per{font-size:13.5px;color:var(--tinta-suave);margin-top:6px}
+  .plan.dark .per{color:var(--neve-suave)}
+  .plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:15px}
+  .plan li{display:flex;gap:10px;align-items:flex-start}
+  .plan li svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--verde);fill:none;stroke-width:2.6}
+  .plan.dark li svg{stroke:#4cc38a}
   .plan .btn{margin-top:auto;width:100%}
-  .plan.dark .btn{background:var(--accent);border-color:var(--accent);color:#fff}
-  .plan.dark .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
-  .pay-note{margin-top:26px;font-size:13.5px;color:var(--ink-faint);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .pay-note b{color:var(--ink);font-weight:500}
+  .plan .btn-contorno{border-color:var(--linha-campo)}
+  .notas{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+  .pay-note{font-size:14.5px;color:var(--tinta-suave)}
+  .pay-note b{color:var(--tinta);font-weight:600}
+
+  .comp-wrap{margin-top:72px}
+  .comp-wrap h3{font-size:30px;font-weight:800;margin:0 0 8px}
+  .comp-wrap > p{color:var(--tinta-suave);margin:0 0 22px;max-width:720px}
+  .comp-scroll{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio-m);background:var(--superficie-elevada)}
+  table.comp{width:100%;border-collapse:collapse;font-size:15px;min-width:680px}
+  table.comp th,table.comp td{padding:14px 16px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+  table.comp thead th{font-family:var(--dados);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);font-weight:500;background:var(--superficie)}
+  table.comp thead th b{display:block;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--tinta);margin-top:4px}
+  table.comp tbody th{font-weight:600;width:32%}
+  table.comp td.sim{color:var(--verde);font-weight:600}
+  table.comp td.nao{color:var(--tinta-suave)}
+  table.comp tr:last-child th,table.comp tr:last-child td{border-bottom:none}
+  .frase{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px;color:var(--tinta-suave)}
+  .frase b{color:var(--tinta)}
+  .ess-cabeca{margin-top:56px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .ess-cabeca h3{margin:0}
+  .ess-cabeca p{color:var(--tinta-suave);max-width:52ch;margin-top:6px}
+  .ess{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .ess a{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--linha);border-radius:var(--raio-m);padding:20px 22px;text-decoration:none;color:var(--tinta);background:var(--superficie-elevada);transition:border-color .2s}
+  .ess a:hover{border-color:var(--tinta)}
+  .ess b{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1}
+  .ess span{font-size:14px;color:var(--tinta-suave)}
+  .ess i{font-style:normal;color:var(--coral-acao);font-weight:700;font-size:20px}
 
   /* comprar */
-  #comprar{padding:88px 0;background:var(--paper)}
-  .buy{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;margin-top:34px}
-  .buy form{gap:16px}
-  .buy label{color:var(--ink-faint)}
-  .buy input,.buy select{background:#fff;border:1px solid var(--line);color:var(--ink)}
-  .buy input::placeholder{color:#A9A29A}
-  .buy form .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .buy form .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .buy form .btn[disabled]{opacity:.55;cursor:progress}
-  .buy .form-note{color:var(--ink-faint)}
-  .erro{color:#B3261E;font-size:13.5px;min-height:19px;margin:0}
-  .resumo{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff;position:sticky;top:24px}
-  .resumo h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px}
-  .resumo .linha{display:flex;justify-content:space-between;gap:18px;font-size:14.5px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-soft)}
-  .resumo .linha b{color:var(--ink);font-weight:500;text-align:right}
-  .resumo .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-size:15px}
-  .resumo .total strong{font-family:var(--mono);font-size:26px;letter-spacing:-.02em}
-  .resumo p{font-size:13px;color:var(--ink-faint);margin-top:14px;line-height:1.6}
-
-  /* faq */
-  .faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px}
-  details{border-bottom:1px solid var(--line);padding:22px 0}
-  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-size:17.5px;font-weight:500;letter-spacing:-.01em}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--mono);font-size:19px;color:var(--accent);flex:none;transition:transform .2s}
-  details[open] summary::after{content:"−"}
-  details p{margin-top:14px;color:var(--ink-soft);font-size:15.5px;max-width:70ch}
-
-  /* final cta */
-  #amostra{background:var(--ink);color:var(--paper);padding:88px 0}
-  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-  #amostra h2{color:var(--paper);max-width:18ch}
-  #amostra .sec-sub{color:#B5AEA5}
-  #amostra .sec-head{border-top-color:rgba(246,243,236,.4);margin-bottom:0}
-  #amostra .sec-num{color:#8A8377}
-  form{display:grid;gap:14px}
+  #comprar{background:var(--superficie-elevada);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .buy{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  form{display:grid;gap:16px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9A29A;margin-bottom:7px}
-  input,select{
-    width:100%;padding:13px 14px;font-family:var(--sans);font-size:15.5px;
-    background:rgba(246,243,236,.06);border:1px solid rgba(246,243,236,.22);
-    color:var(--paper);border-radius:var(--radius);
-  }
-  input::placeholder{color:#7C766E}
-  select option{color:var(--ink)}
-  input:focus,select:focus{outline:none;border-color:var(--accent);background:rgba(246,243,236,.1)}
-  form .btn{margin-top:8px;background:var(--accent);border-color:var(--accent);color:#fff;padding:15px 22px}
-  form .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
-  .form-note{font-size:12.5px;color:#8A8377;margin-top:4px}
-  .direct{margin-top:34px;padding-top:26px;border-top:1px solid rgba(246,243,236,.18);display:grid;gap:10px;font-size:15px;color:#B5AEA5}
-  .direct a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(246,243,236,.35)}
-  .direct a:hover{color:var(--accent);border-color:var(--accent)}
+  label{display:block;font-size:14px;font-weight:600;color:var(--tinta);margin-bottom:7px}
+  label small{font-weight:500}
+  input,select{width:100%;padding:13px 14px;font-family:var(--texto);font-size:16px;background:var(--superficie-elevada);border:1.5px solid var(--linha-campo);color:var(--tinta);border-radius:var(--raio-p)}
+  input::placeholder{color:#8b8290}
+  input:focus,select:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px var(--coral-fundo)}
+  input:disabled{background:var(--superficie);color:var(--tinta-suave)}
+  .check{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;font-weight:500;font-size:15px;border:1px solid var(--linha);border-radius:var(--raio-m);padding:14px 16px;margin:0;background:var(--superficie)}
+  .check input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--coral-acao);flex:none}
+  .check small{color:var(--tinta-suave);font-weight:400;font-size:13.5px}
+  .aviso{font-size:14px;color:var(--coral-acao);margin:0}
+  .buy form .btn{padding:16px 22px;font-size:17px}
+  .buy form .btn[disabled]{opacity:.55;cursor:progress}
+  .erro{color:#b3261e;font-size:14px;min-height:19px;margin:0}
+  .form-note{font-size:13.5px;color:var(--tinta-suave)}
+  .resumo{border:1px solid var(--linha);border-radius:var(--raio-m);padding:26px;background:var(--superficie);position:sticky;top:96px;box-shadow:var(--sombra)}
+  .resumo h3{font-size:20px;font-weight:700;margin-bottom:12px}
+  .resumo .linha{display:flex;justify-content:space-between;gap:18px;font-size:15px;padding:11px 0;border-bottom:1px solid var(--linha);color:var(--tinta-suave)}
+  .resumo .linha b{color:var(--tinta);font-weight:600;text-align:right}
+  .resumo #r-cabe{color:var(--tinta)}
+  .resumo .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-size:16px;font-weight:600}
+  .resumo .total strong{font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .resumo > p{font-size:13.5px;color:var(--tinta-suave);margin-top:14px;line-height:1.6}
 
-  /* footer */
-  footer{padding:44px 0 54px;background:var(--paper);border-top:1px solid var(--line)}
-  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
-  .foot .who{font-size:13px;color:var(--ink-faint);max-width:44ch;line-height:1.65}
-  .foot .who strong{display:block;font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:8px;font-weight:600}
-  .foot nav{gap:20px}
-  .foot nav a{font-size:13.5px;color:var(--ink-faint)}
-  .foot nav a:hover{color:var(--ink)}
+  /* duvidas */
+  .faq{display:grid;max-width:880px;border-top:1px solid var(--linha)}
+  details.q{border-bottom:1px solid var(--linha);padding:22px 0}
+  details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-size:18px;font-weight:600}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::after{content:"+";font-family:var(--display);font-size:24px;line-height:1;color:var(--coral-acao);flex:none}
+  details.q[open] summary::after{content:"−"}
+  details.q p{margin-top:12px;color:var(--tinta-suave);font-size:16px;max-width:70ch}
 
-  /* reveal */
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
-  .js .reveal.in{opacity:1;transform:none}
+  /* amostra (fundo grafite) */
+  #amostra{background:var(--grafite);color:var(--neve);overflow:hidden}
+  #amostra::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--coral);right:-80px;bottom:-90px}
+  .cta-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  #amostra h2{color:var(--neve)}
+  #amostra .rotulo{color:var(--neve-suave)}
+  #amostra .sub{color:var(--neve-suave)}
+  #amostra label{color:var(--neve)}
+  #amostra input,#amostra select{background:rgba(251,247,244,.06);border-color:rgba(251,247,244,.4);color:var(--neve)}
+  #amostra input::placeholder{color:#a39ba6}
+  #amostra select option{color:var(--tinta)}
+  #amostra input:focus,#amostra select:focus{border-color:var(--coral-claro);box-shadow:0 0 0 3px rgba(255,180,162,.2)}
+  #amostra .btn{font-size:17px;padding:16px 22px}
+  #amostra .form-note{color:var(--neve-suave)}
+  #amostra .form-note a{color:var(--neve)}
+  #amostra [role=status]{color:var(--neve)}
+  .direto{margin-top:34px;padding-top:24px;border-top:1px solid rgba(251,247,244,.18);display:grid;gap:8px;font-size:15.5px;color:var(--neve-suave)}
+  .direto a{color:var(--neve);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(251,247,244,.4);justify-self:start}
+  .direto a:hover{border-color:var(--coral-claro)}
 
+  /* rodape */
+  footer{padding:52px 0 60px;background:var(--superficie);border-top:1px solid var(--linha)}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .foot .who{font-size:14px;color:var(--tinta-suave);max-width:46ch;line-height:1.7}
+  .foot .who img{height:30px;width:auto;display:block;margin-bottom:16px}
+  .foot nav{display:grid;grid-template-columns:repeat(2,auto);gap:10px 32px}
+  .foot nav a{font-size:14.5px;color:var(--tinta-suave);text-decoration:none}
+  .foot nav a:hover{color:var(--tinta)}
+
+  /* interruptor do WhatsApp: data-whats="breve" (sem chip) ou "ativo" */
+  [data-whats="breve"] .so-ativo{display:none!important}
+  [data-whats="ativo"] .so-breve{display:none!important}
+  .breve{display:inline-block;font-family:var(--dados);font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--coral-fundo);color:var(--coral-acao)}
+  .plan.dark .breve{background:rgba(255,180,162,.18);color:var(--coral-claro)}
+  [data-whats="breve"] .plan .price{opacity:.55}
+  .ja{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--grafite);color:var(--neve);border-radius:var(--raio-m);padding:22px 26px;margin-bottom:28px}
+  .ja b{font-family:var(--display);font-size:22px;font-weight:700}
+  .ja p{color:var(--neve-suave);font-size:15px;margin-top:4px}
+
+  /* sem animacao de entrada: a pagina nasce completa (previa de link, busca, leitor de tela) */
+
+  @media (max-width:1080px){ nav.links .opcional{display:none} }
   @media (max-width:960px){
-    .hero-grid,.cta-grid{grid-template-columns:1fr;gap:44px}
-    .stats-grid{grid-template-columns:1fr 1fr}
-    .stat{padding:28px 20px;border-left:1px solid rgba(246,243,236,.14)}
-    .stat:nth-child(odd){border-left:none;padding-left:0}
-    .stat:nth-child(-n+2){border-bottom:1px solid rgba(246,243,236,.14)}
-    .three,.steps,.fields,.deliver,.plans{grid-template-columns:1fr}
-    .sec-head{grid-template-columns:1fr;gap:14px}
+    .hero-grid,.cta-grid,.buy{grid-template-columns:1fr;gap:44px}
+    .numeros-grid{grid-template-columns:1fr 1fr}
+    .numero{padding:26px 20px}
+    .numero:nth-child(odd){border-left:none;padding-left:0}
+    .numero:nth-child(-n+2){border-bottom:1px solid rgba(251,247,244,.14)}
+    .tres,.plans,.ess,.formato,.notas{grid-template-columns:1fr}
+    .campos{grid-template-columns:1fr 1fr}
+    .rota{grid-template-columns:1fr;gap:30px;padding-left:52px}
+    .rota::before{left:14px;right:auto;top:14px;bottom:14px;width:6px;height:auto}
+    .passo .ponto{position:absolute;left:-52px;top:0;margin:0}
     nav.links{display:none}
-    section{padding:66px 0}
+    section{padding:68px 0}
     .wrap{padding:0 20px}
-    .hero{padding-top:52px}
-  }
-  @media (max-width:640px){
-    table.sample th:nth-child(4), table.sample td:nth-child(4){display:none}
-    .card-head .mono{font-size:9.5px}
+    .hero{padding-top:48px}
+    .resumo{position:static}
+    .lista::before{width:110px;height:110px;right:-30px;top:-40px}
   }
   @media (max-width:560px){
     body{font-size:16px}
-    header .bar{height:60px;gap:10px}
-    .mark span{font-size:17px}
-    header .btn-sm{padding:9px 12px;font-size:12.5px}
-    h1{font-size:clamp(32px,9vw,44px)}
-    .lede{font-size:16.5px}
+    .bar{height:64px}
+    .logo img{height:28px}
+    header .btn-sm{padding:9px 12px;font-size:13.5px}
+    .lede{font-size:17px}
     .cta-row .btn{flex:1 1 100%}
-    .row2{grid-template-columns:1fr}
-    .card-note{text-align:left}
-    .stat b{font-size:32px}
+    .row2,.campos{grid-template-columns:1fr}
+    [data-whats="ativo"] table.amostra tr > :nth-child(6),[data-whats="breve"] table.amostra tr > :nth-child(5){display:none}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
     .btn,.plan{transition:none}
   }
 </style>
@@ -283,134 +319,135 @@
 
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top" aria-label="Base Nexo, página inicial">
-      <span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span>base nexo</span>
-    </a>
+    <a class="logo" href="#top" aria-label="Base Nexo, página inicial"><img src="img/logo-horizontal.svg" alt="Base Nexo" width="190" height="34"></a>
     <nav class="links" aria-label="Navegação principal">
       <a href="#como">Como funciona</a>
-      <a href="#dados">O que vem</a>
       <a href="#precos">Preços</a>
       <a href="#comprar">Comprar</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="/us/" hreflang="en" lang="en">EN</a>
+      <a href="#duvidas" class="opcional">Dúvidas</a>
+      <details class="mais so-ativo">
+        <summary>Mais</summary>
+        <div>
+          <a href="listas/">Listas por cidade</a>
+          <a href="comparar/base-nexo-vs-casa-dos-dados.html">Base Nexo ou Casa dos Dados</a>
+          <a href="comparar/base-nexo-vs-leadjet.html">Base Nexo ou Leadjet</a>
+          <a href="comparar/base-nexo-vs-leadcnpj.html">Base Nexo ou LeadCNPJ</a>
+          <a href="/us/" hreflang="en" lang="en">English</a>
+        </div>
+      </details>
     </nav>
-    <a class="btn btn-sm" href="#amostra">Pedir amostra grátis</a>
+    <a class="btn btn-sm" href="#amostra">Amostra grátis</a>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
+  <section class="hero" style="padding-bottom:0">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <div class="kicker mono"><span class="dot"></span> Base pública de CNPJ · Receita Federal · out/2026</div>
-          <h1>A lista de empresas que você precisa já existe. <em>Só falta pedir.</em></h1>
-          <p class="lede">Nome, CNPJ, telefone, e-mail, endereço e CNAE de empresas ativas em qualquer cidade do Brasil. Você diz o filtro — cidade, segmento, porte — e a gente entrega em Excel e CSV, com amostra grátis antes de pagar.</p>
+          <div class="selo-base rotulo"><i></i> Base oficial da Receita Federal · novembro de 2026</div>
+          <h1 class="so-ativo">400 empresas do seu nicho, só com WhatsApp <span class="destaque">que atende.</span></h1>
+          <h1 class="so-breve">Empresas do seu nicho, <span class="destaque">prontas para prospectar.</span></h1>
+          <p class="lede so-ativo">Você escolhe o segmento e a cidade. A gente tira o contato do contador, confere número por número quem tem WhatsApp e manda a lista com o nome do sócio e a primeira mensagem pronta. No seu e-mail hoje.</p>
+          <p class="lede so-breve">Você escolhe o segmento e a cidade, ou o estado inteiro. A gente entrega só empresas ativas, sem repetidas e sem o telefone e o e-mail do contador. A partir de R$ 47 por 5.000 empresas, no seu e-mail hoje.</p>
           <div class="cta-row">
-            <a class="btn" href="#amostra">Pedir amostra grátis
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <a class="btn" href="#comprar">Montar minha lista
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-ghost" href="#precos">Ver preços</a>
+            <a class="btn btn-contorno" href="#amostra">Ver 20 de graça</a>
           </div>
-          <div class="micro">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 20 leads grátis</span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Resposta em até 1 dia útil</span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem cadastro</span>
+          <div class="confianca">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Garantia de 7 dias</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pix ou cartão</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Nota fiscal</span>
           </div>
         </div>
 
-        <div>
-          <div class="card">
-            <div class="card-head">
-              <span class="mono">amostra · odontologia · são paulo</span>
-              <span class="badge">ao vivo</span>
+        <div class="lista">
+          <div class="cartao">
+            <div class="cartao-topo">
+              <b>Estética e beleza · Campinas</b>
+              <span class="exemplo">exemplo · empresas fictícias</span>
             </div>
-            <div class="card-scroll"><table class="sample" aria-label="Exemplo de linhas da lista">
-              <thead>
-                <tr><th>CNPJ</th><th>Empresa</th><th>Telefone</th><th>CNAE</th></tr>
-              </thead>
+            <div class="rolagem"><table class="amostra" aria-label="Exemplo de linhas da lista (empresas fictícias)">
+              <thead><tr><th>Empresa</th><th class="so-ativo">Sócio</th><th class="so-ativo">WhatsApp</th><th class="so-breve">Telefone</th><th class="so-breve">CNPJ</th><th>Bairro</th></tr></thead>
               <tbody>
-                <tr><td class="muted">53.515.084/0001-62</td><td>Cirurgikos Odontologia</td><td>(11) 6925-4457</td><td class="muted">8630-5/04</td></tr>
-                <tr><td class="muted">53.592.047/0001-58</td><td>Corsi Odontologia</td><td>(11) 7520-5021</td><td class="muted">8630-5/04</td></tr>
-                <tr><td class="muted">53.572.508/0001-20</td><td>Picoli &amp; Santana</td><td>(11) 4055-1698</td><td class="muted">8630-5/03</td></tr>
-                <tr><td class="muted">53.283.324/0001-40</td><td>Saúde da Mulher</td><td>(11) 3436-2321</td><td class="muted">8630-5/03</td></tr>
+                <tr><td>Studio Lírio</td><td class="so-ativo">Ana P.</td><td class="so-ativo"><span class="ok">✓ confirmado</span></td><td class="so-breve dado">(19) 3251-4402</td><td class="so-breve dado">52.118.904/0001-30</td><td>Cambuí</td></tr>
+                <tr class="marcada"><td>Derma Mix</td><td class="so-ativo">Carla R.</td><td class="so-ativo"><span class="ok">✓ confirmado</span></td><td class="so-breve dado">(19) 3242-7718</td><td class="so-breve dado">48.552.120/0001-07</td><td>Taquaral</td></tr>
+                <tr><td>Bella Linea</td><td class="so-ativo">Joana M.</td><td class="so-ativo"><span class="ok">✓ confirmado</span></td><td class="so-breve dado">(19) 3231-0956</td><td class="so-breve dado">37.904.311/0001-82</td><td>Centro</td></tr>
+                <tr><td>Espaço Amitá</td><td class="so-ativo">Lúcia F.</td><td class="so-ativo"><span class="ok">✓ confirmado</span></td><td class="so-breve dado">(19) 3272-5530</td><td class="so-breve dado">44.087.229/0001-15</td><td>Guanabara</td></tr>
+                <tr><td>Marcris Estética</td><td class="so-ativo">Marcos C.</td><td class="so-ativo"><span class="ok">✓ confirmado</span></td><td class="so-breve dado">(19) 3243-8821</td><td class="so-breve dado">29.661.540/0001-64</td><td>Castelo</td></tr>
               </tbody>
             </table></div>
-            <div class="card-foot">
-              <span>+ e-mail, endereço, bairro, CEP, UF</span>
-              <span>4 de 59.863</span>
-            </div>
+            <div class="cartao-pe"><span class="so-ativo">+ CNPJ, e-mail, endereço, mensagem pronta</span><span class="so-breve">+ e-mail, endereço, CEP, porte</span><span class="so-ativo">5 de 400</span><span class="so-breve">5 de 5.000</span></div>
           </div>
-          <p class="card-note">59.863 clínicas e consultórios de atenção ambulatorial ativos na cidade de São Paulo.</p>
         </div>
       </div>
+    </div>
 
-      <div class="stats">
-        <div class="wrap stats-grid">
-          <div class="stat"><b>28,4 <em>mi</em></b><small>empresas ativas</small></div>
-          <div class="stat"><b>27,5 <em>mi</em></b><small>com telefone</small></div>
-          <div class="stat"><b>25,5 <em>mi</em></b><small>com e-mail</small></div>
-          <div class="stat"><b>5.570</b><small>municípios cobertos</small></div>
-        </div>
+    <div class="numeros">
+      <div class="wrap numeros-grid">
+        <div class="numero"><b>28,4 <em>mi</em></b><small>empresas ativas</small></div>
+        <div class="numero"><b>27,5 <em>mi</em></b><small>com telefone</small></div>
+        <div class="numero"><b>5.570</b><small>municípios</small></div>
+        <div class="numero"><b>25,5 <em>mi</em></b><small>com e-mail</small></div>
       </div>
     </div>
   </section>
 
   <section id="problema">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">01 / o problema</div>
-        <div>
-          <h2>Lista de leads não deveria dar trabalho.</h2>
-          <p class="sec-sub">Três coisas costumam estragar a prospecção: o dado está velho, o filtro não existe, ou o arquivo não abre.</p>
-        </div>
+      <div class="cabeca reveal">
+        <span class="rotulo">O problema</span>
+        <h2>Lista de empresas não deveria dar trabalho.</h2>
+        <p class="sub">Três coisas costumam estragar a prospecção antes da primeira mensagem.</p>
       </div>
-      <div class="three reveal">
+      <div class="tres reveal">
         <article>
-          <span class="num">01</span>
-          <h3>Telefone que não existe</h3>
-          <p>Listas revendidas circulam há anos. Quando o número já foi desligado, você paga por contatos que nunca vão atender.</p>
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="m2 2 20 20"/></svg></span>
+          <h3>Número que não atende</h3>
+          <p>Lista revendida circula há anos. Quando o celular já foi desligado, você paga por contato que nunca vai responder.</p>
         </article>
         <article>
-          <span class="num">02</span>
-          <h3>Sem o filtro que importa</h3>
-          <p>“Empresas de São Paulo” não serve. Você precisa de clínicas, em Pinheiros, com mais de cinco anos de atividade e telefone fixo.</p>
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="m17 8 5 5M22 8l-5 5"/></svg></span>
+          <h3>O contato é do contador</h3>
+          <p>Escritório de contabilidade cadastra o próprio telefone e e-mail em dezenas de clientes. Sua oferta vai parar na mesa errada.</p>
         </article>
         <article>
-          <span class="num">03</span>
+          <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l6-4M9 11l6 4"/></svg></span>
           <h3>Arquivo que não abre</h3>
-          <p>CSV com encoding quebrado, colunas desalinhadas, e-mail vazio. O time perde a manhã antes de fazer a primeira ligação.</p>
+          <p>Acento quebrado, colunas desalinhadas, empresa repetida. O time perde a manhã antes de fazer a primeira ligação.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="como">
+  <section id="como" style="padding-top:24px">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">02 / como funciona</div>
-        <div>
-          <h2>Do pedido ao arquivo na mão em três passos.</h2>
-          <p class="sec-sub">Sem contrato, sem mensalidade, sem integração. Você pede, confere a amostra e decide.</p>
-        </div>
+      <div class="cabeca reveal">
+        <span class="rotulo">Como funciona</span>
+        <h2>Do pedido à lista no seu e‑mail, em três passos.</h2>
+        <p class="sub">Sem contrato, sem mensalidade, sem cadastro em plataforma. A lista é gerada sozinha assim que o pagamento cai.</p>
       </div>
-      <div class="steps reveal">
-        <div class="step">
-          <span class="big">Passo 01</span>
-          <h3>Você diz o recorte</h3>
-          <p>Cidade ou estado, segmento (por CNAE), se quer só matriz, só com telefone, capital social mínimo. Se não souber o código do CNAE, descreva em português.</p>
+      <div class="rota reveal">
+        <div class="passo">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="rotulo">Passo 1</span>
+          <h3>Você escolhe o recorte</h3>
+          <p>Segmento e cidade (ou o estado inteiro). Dá para tirar MEI e pegar só as abertas nos últimos 12 meses.</p>
         </div>
-        <div class="step">
-          <span class="big">Passo 02</span>
-          <h3>Recebe 20 linhas de amostra</h3>
-          <p>Em até um dia útil, com os mesmos campos do arquivo final. Confira a qualidade, o formato e a aderência antes de gastar qualquer coisa.</p>
+        <div class="passo">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="rotulo">Passo 2</span>
+          <h3>Paga por Pix ou cartão</h3>
+          <p>O pagamento abre na Asaas. Antes, o site mostra quantas empresas cabem no seu recorte, para você comprar o tamanho certo.</p>
         </div>
-        <div class="step">
-          <span class="big">Passo 03</span>
-          <h3>Paga por Pix e recebe tudo</h3>
-          <p>Link de pagamento ou Pix direto. O arquivo completo sai em CSV e Excel formatado, com uma linha por empresa e nenhuma coluna vazia à toa.</p>
+        <div class="passo">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="rotulo">Passo 3</span>
+          <h3>Recebe a lista hoje</h3>
+          <p>CSV e Excel no e-mail, prontos para abrir e usar. Se não servir, você tem 7 dias para pedir o dinheiro de volta.</p>
         </div>
       </div>
     </div>
@@ -418,139 +455,148 @@
 
   <section id="dados">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">03 / o que vem</div>
-        <div>
-          <h2>Uma linha por empresa, com o que você precisa discar e escrever.</h2>
-          <p class="sec-sub">Todos os campos vêm da base aberta de CNPJ da Receita Federal, competência outubro de 2026. Nada é inferido, nada é inventado.</p>
+      <div class="cabeca reveal">
+        <span class="rotulo">O que vem na lista</span>
+        <h2>Uma linha por empresa, com o que você precisa para chamar.</h2>
+        <p class="sub">Tudo vem da base aberta de CNPJ da Receita Federal, competência novembro de 2026, atualizada todo mês. Nada é inventado.</p>
+      </div>
+      <div class="campos reveal">
+        <div class="grupo">
+          <h3>Quem é</h3><span class="rotulo">identificação</span>
+          <ul><li>Nome fantasia e razão social</li><li>CNPJ</li><li>Segmento (CNAE)</li><li>Data de abertura</li><li>Porte e natureza</li></ul>
+        </div>
+        <div class="grupo">
+          <h3>Onde fala</h3><span class="rotulo">contato</span>
+          <ul><li>Telefone</li><li>Celular com WhatsApp</li><li>E-mail</li><li>Endereço, bairro e CEP</li><li>Cidade e estado</li></ul>
+        </div>
+        <div class="grupo">
+          <h3>Como abordar</h3><span class="rotulo">nos pacotes com WhatsApp</span>
+          <ul><li>Nome do sócio</li><li>Mensagem pronta</li><li>Link que abre o WhatsApp</li><li>Aviso do que era do contador</li></ul>
+        </div>
+        <div class="grupo extra">
+          <h3>+ Instagram</h3><span class="rotulo">opcional</span>
+          <ul><li>Perfil do Instagram</li><li>Seguidores</li><li>Nota e avaliações no Google</li><li>Site da empresa</li></ul>
         </div>
       </div>
-      <div class="fields reveal">
-        <div class="field-group">
-          <h3>Identificação</h3>
-          <ul>
-            <li>Razão social <code>razao_social</code></li>
-            <li>Nome fantasia <code>nome_fantasia</code></li>
-            <li>CNPJ completo <code>cnpj</code></li>
-            <li>Matriz ou filial <code>matriz_filial</code></li>
-            <li>Data de abertura <code>data_inicio</code></li>
-            <li>Situação cadastral <code>situacao</code></li>
-          </ul>
-        </div>
-        <div class="field-group">
-          <h3>Contato</h3>
-          <ul>
-            <li>Telefone 1 <code>telefone1</code></li>
-            <li>Telefone 2 <code>telefone2</code></li>
-            <li>E-mail <code>email</code></li>
-            <li>Endereço completo <code>logradouro</code></li>
-            <li>Bairro e CEP <code>bairro</code></li>
-            <li>Cidade e UF <code>municipio</code></li>
-          </ul>
-        </div>
-        <div class="field-group">
-          <h3>Classificação</h3>
-          <ul>
-            <li>CNAE principal <code>cnae</code></li>
-            <li>Descrição do CNAE <code>cnae_desc</code></li>
-            <li>CNAEs secundários <code>cnae_sec</code></li>
-            <li>Natureza jurídica <code>natureza</code></li>
-            <li>Capital social <code>capital</code></li>
-            <li>Porte <code>porte</code></li>
-          </ul>
-        </div>
-        <div class="field-group">
-          <h3>Filtros disponíveis</h3>
-          <ul>
-            <li>UF e município <code>uf</code></li>
-            <li>Segmento por CNAE <code>cnae</code></li>
-            <li>Só com telefone <code>--telefone</code></li>
-            <li>Só com e-mail <code>--email</code></li>
-            <li>Excluir MEI <code>--sem-mei</code></li>
-            <li>Capital social mínimo <code>--capital</code></li>
-          </ul>
-        </div>
-      </div>
-      <div class="deliver reveal">
-        <div><strong>CSV UTF-8 com BOM</strong><span>Abre no Excel sem acento quebrado, separador ponto e vírgula.</span></div>
-        <div><strong>Excel formatado</strong><span>Mesmo conteúdo em .xlsx, com cabeçalho fixo e colunas ajustadas.</span></div>
-        <div><strong>Sem linha duplicada</strong><span>Um CNPJ por linha. Filiais e matrizes separadas, como na Receita.</span></div>
+      <div class="formato reveal">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Abre direto no Excel</strong>CSV sem acento quebrado e planilha .xlsx formatada.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Sem empresa repetida</strong>Um CNPJ por linha, só empresas ativas.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Só dado público</strong>Com descadastro e exclusão a qualquer momento (LGPD).</span></div>
       </div>
     </div>
   </section>
 
   <section id="precos">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">04 / preços</div>
-        <div>
-          <h2>Pagamento único. O arquivo é seu.</h2>
-          <p class="sec-sub">Lista Essencial: empresas ativas da base oficial da Receita, sem repetidas e sem o telefone e o e-mail do contador. Os telefones vêm como estão na Receita, sem teste de WhatsApp: parte pode não atender, e é você quem testa.</p>
-        </div>
+      <div class="cabeca reveal">
+        <span class="rotulo">Preços</span>
+        <h2>Só entra quem tem WhatsApp ativo.</h2>
+        <p class="so-breve" style="margin-top:10px"><span class="breve">em breve</span></p>
+        <p class="sub">Antes de entregar, conferimos número por número se o celular da empresa tem WhatsApp. Número que estiver sem WhatsApp na hora de usar, a gente troca.</p>
+      </div>
+      <div class="ja so-breve">
+        <div><b>Já disponível: Lista Essencial</b><p>Empresas ativas, sem repetidas e sem contador. A partir de R$ 47 por 5.000.</p></div>
+        <a class="btn" href="#essencial">Ver a Essencial</a>
       </div>
       <div class="plans reveal">
         <div class="plan">
-          <div class="tag"><span>essencial</span></div>
-          <h3>5.000 empresas</h3>
-          <p class="qty">cidade ou estado · menos de 1 centavo por empresa</p>
-          <div class="price"><sup>R$</sup>47</div>
+          <div class="tag"><span>entrada</span><span class="breve so-breve">em breve</span></div>
+          <h3>400 empresas</h3>
+          <p class="qty">R$ 0,37 por empresa · 1 segmento · 1 cidade</p>
+          <div class="price"><sup>R$</sup>147</div>
           <p class="per">pagamento único</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 5.000 empresas</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Só empresas ativas, sem repetidas</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem telefone e e-mail de contador</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Telefone e e-mail como estão na Receita</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> CSV + Excel</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Celular com WhatsApp confirmado</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Link que abre a conversa</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Nome do sócio e mensagem pronta</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem e-mail e telefone de contador</li>
           </ul>
-          <a class="btn btn-ghost" href="#comprar" data-plano="essencial:5000">Comprar 5.000</a>
+          <a class="btn btn-contorno so-ativo" href="#comprar" data-qtd="400">Comprar 400</a><a class="btn btn-contorno so-breve" href="#amostra">Avise-me quando lançar</a>
         </div>
-
         <div class="plan dark">
-          <div class="tag"><span>mais pedido</span><span>melhor por empresa</span></div>
-          <h3>20.000 empresas</h3>
-          <p class="qty">cidade ou estado · R$ 0,005 por empresa</p>
-          <div class="price"><sup>R$</sup>97</div>
+          <div class="tag"><span class="so-ativo">mais pedido</span><span class="so-ativo">melhor custo</span><span class="breve so-breve">em breve</span></div>
+          <h3>1.000 empresas</h3>
+          <p class="qty">R$ 0,40 por empresa confirmada</p>
+          <div class="price"><sup>R$</sup>397</div>
           <p class="per">pagamento único</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 20.000 empresas</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Só empresas ativas, sem repetidas</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem telefone e e-mail de contador</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Telefone e e-mail como estão na Receita</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> CSV + Excel</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Celular com WhatsApp confirmado</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Prioridade por porte</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Nome do sócio e mensagem pronta</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem e-mail e telefone de contador</li>
           </ul>
-          <a class="btn" href="#comprar" data-plano="essencial:20000">Comprar 20.000</a>
+          <a class="btn so-ativo" href="#comprar" data-qtd="1000">Comprar 1.000</a><a class="btn btn-contorno so-breve" href="#amostra">Avise-me quando lançar</a>
         </div>
-
         <div class="plan">
-          <div class="tag"><span>volume</span></div>
-          <h3>Estado inteiro</h3>
-          <p class="qty">até 100.000 empresas do segmento</p>
-          <div class="price"><sup>R$</sup>197</div>
+          <div class="tag"><span>operação</span><span class="breve so-breve">em breve</span></div>
+          <h3>2.500 empresas</h3>
+          <p class="qty">R$ 0,28 por empresa confirmada</p>
+          <div class="price"><sup>R$</sup>697</div>
           <p class="per">pagamento único</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Todo o estado, até 100.000</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Só empresas ativas, sem repetidas</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem telefone e e-mail de contador</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Telefone e e-mail como estão na Receita</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> CSV + Excel</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Celular com WhatsApp confirmado</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Entrega em até 2 dias úteis</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Nome do sócio e mensagem pronta</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sem e-mail e telefone de contador</li>
           </ul>
-          <a class="btn btn-ghost" href="#comprar" data-plano="essencial:100000">Comprar o estado</a>
+          <a class="btn btn-contorno so-ativo" href="#comprar" data-qtd="2500">Comprar 2.500</a><a class="btn btn-contorno so-breve" href="#amostra">Avise-me quando lançar</a>
         </div>
       </div>
-      <p class="pay-note"><b>Garantia de 7 dias</b> · se a lista não servir, você pede o dinheiro de volta respondendo o e-mail da entrega.</p>
-      <p class="pay-note"><b>Pix ou cartão</b> · link da Asaas, pagamento na hora · entrega no mesmo dia, sozinha, assim que o pagamento cai · nota fiscal de MEI</p>
-      <p class="pay-note"><b>Assinatura mensal</b> · 500 empresas por mês por R$ 97 · 2.000 por mês por R$ 197 · a lista é regerada e reenviada todo mês, cancelando quando quiser — escolha "Assinatura" no formulário abaixo.</p>
+      <div class="notas reveal">
+        <p class="pay-note"><b>Garantia de 7 dias.</b> Se a lista não servir, você pede o dinheiro de volta respondendo o e-mail da entrega.</p>
+        <p class="pay-note"><b>Pix ou cartão.</b> Pagamento na Asaas, entrega no mesmo dia, nota fiscal de MEI.</p>
+        <p class="pay-note"><b>+ Instagram (+ R$ 50, + R$ 100, + R$ 150)<span class="so-breve">, em breve</span>.</b> Só entram empresas com o Instagram achado, com seguidores, nota no Google e site. Ideal para agência.</p>
+        <p class="pay-note"><b>Empresas novas todo mês (R$ 97/mês)<span class="so-breve">, em breve</span>.</b> As que abriram no último mês no seu segmento e cidade, já com WhatsApp. Para quem vende para quem está começando.</p>
+      </div>
+
+      <div class="comp-wrap reveal" id="qual-lista">
+        <h3>Qual lista é para você?</h3>
+        <p>As três saem da mesma base oficial da Receita, só com empresas ativas e sem o contato do contador. A diferença é quanto trabalho já vem feito.</p>
+        <div class="comp-scroll"><table class="comp">
+          <thead><tr>
+            <th></th>
+            <th>Volume<b>Essencial</b></th>
+            <th>Falar hoje<b>WhatsApp confirmado</b><span class="breve so-breve" style="margin-top:6px">em breve</span></th>
+            <th>Agências<b>+ Instagram</b><span class="breve so-breve" style="margin-top:6px">em breve</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th>Para quem</th><td>Quem quer volume e vai filtrar sozinho</td><td>Quem quer conversar com a empresa hoje</td><td>Quem quer quem já investe em rede social</td></tr>
+            <tr><th>Empresas ativas, sem repetidas</th><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+            <tr><th>Sem telefone e e-mail de contador</th><td class="sim">✓</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+            <tr><th>Telefone e e-mail</th><td>Como estão na Receita</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+            <tr><th>WhatsApp testado, só quem tem</th><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+            <tr><th>Sócio e mensagem pronta</th><td class="nao">—</td><td class="sim">✓</td><td class="sim">✓</td></tr>
+            <tr><th>Instagram, nota e site do Google</th><td class="nao">—</td><td>Nota quando houver</td><td class="sim">✓ em todas</td></tr>
+            <tr><th>Preço</th><td>R$ 47 por 5.000</td><td>R$ 147 por 400</td><td>+ R$ 50 por 400</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="frase">
+          <li><b>Essencial:</b> a lista crua, limpa. Parte dos telefones pode não atender: é você quem testa.</li>
+          <li><b>WhatsApp confirmado:</b> só entra quem tem WhatsApp ativo. Você já começa conversando.</li>
+          <li><b>+ Instagram:</b> só empresas com perfil ativo no Instagram e nota no Google.</li>
+        </ul>
+
+        <div class="ess-cabeca" id="essencial">
+          <div>
+            <h3>Lista Essencial <span class="breve so-breve" style="background:var(--verde-fundo);color:var(--verde);vertical-align:middle">disponível</span></h3>
+            <p>Volume para quem vai filtrar e testar sozinho. Cidade ou estado inteiro, telefones sem teste de WhatsApp.</p>
+          </div>
+        </div>
+        <div class="ess">
+          <a href="#comprar" data-plano="essencial:5000"><span><b>R$ 47</b><span>5.000 empresas</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="essencial:20000"><span><b>R$ 97</b><span>20.000 empresas</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="essencial:100000"><span><b>R$ 197</b><span>Estado inteiro, até 100.000</span></span><i aria-hidden="true">→</i></a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="comprar">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">05 / comprar agora</div>
-        <div>
-          <h2>Monte o recorte e pague na hora.</h2>
-          <p class="sec-sub">Escolha segmento, cidade e volume. O pagamento abre na Asaas (Pix ou cartão) e a lista é gerada sozinha assim que cair — sem esperar resposta de ninguém.</p>
-        </div>
+      <div class="cabeca reveal">
+        <span class="rotulo">Comprar agora</span>
+        <h2>Monte o recorte e pague na hora.</h2>
+        <p class="sub">Escolha segmento, cidade e tamanho. O pagamento abre na Asaas (Pix ou cartão) e a lista é gerada sozinha assim que o pagamento cai.</p>
       </div>
       <div class="buy reveal">
         <form id="pedido-compra" novalidate>
@@ -589,19 +635,21 @@
               </select>
             </div>
             <div>
-              <label for="c-plano">Plano</label>
+              <label for="c-plano">Pacote</label>
               <select id="c-plano" name="plano" required>
-                <option value="essencial:5000">Essencial · 5.000 empresas · R$ 47</option>
-                <option value="essencial:20000">Essencial · 20.000 empresas · R$ 97</option>
-                <option value="essencial:100000">Essencial · estado inteiro, até 100.000 · R$ 197</option>
-                <option value="mes:500">Assinatura · 500 por mês · R$ 97/mês</option>
-                <option value="mes:2000">Assinatura · 2.000 por mês · R$ 197/mês</option>
+                <option value="unico:400">400 com WhatsApp · R$ 147</option>
+                <option value="unico:1000">1.000 com WhatsApp · R$ 397</option>
+                <option value="unico:2500">2.500 com WhatsApp · R$ 697</option>
+                <option value="novas:300">Empresas novas todo mês · R$ 97/mês</option>
+                <option value="essencial:5000">Essencial 5.000 (sem teste de WhatsApp) · R$ 47</option>
+                <option value="essencial:20000">Essencial 20.000 (sem teste de WhatsApp) · R$ 97</option>
+                <option value="essencial:100000">Essencial estado inteiro, até 100.000 · R$ 197</option>
               </select>
             </div>
           </div>
           <div class="row2">
             <div>
-              <label for="c-cidade">Cidade <small id="c-cidade-dica" style="color:var(--ink-faint)">(em branco = estado inteiro)</small></label>
+              <label for="c-cidade">Cidade <small id="c-cidade-dica" style="display:none">(em branco = estado inteiro)</small></label>
               <input id="c-cidade" name="cidade" type="text" placeholder="Campinas" autocomplete="address-level2" required>
             </div>
             <div>
@@ -612,99 +660,121 @@
           <div class="row2">
             <div>
               <label for="c-nome">Seu nome</label>
-              <input id="c-nome" name="nome" type="text" placeholder="Paulo Rabelo" autocomplete="name" required>
+              <input id="c-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
             </div>
             <div>
               <label for="c-cpf">CPF ou CNPJ</label>
               <input id="c-cpf" name="cpfCnpj" type="text" inputmode="numeric" placeholder="000.000.000-00" required>
             </div>
           </div>
+          <div class="row2" id="c-filtros">
+            <label class="check" for="c-smei">
+              <input id="c-smei" type="checkbox">
+              <span><b>Sem MEI</b><br><small>Só empresas com mais estrutura (tira o microempreendedor individual).</small></span>
+            </label>
+            <label class="check" for="c-rec" id="c-rec-box">
+              <input id="c-rec" type="checkbox">
+              <span><b>Abertas nos últimos 12 meses</b><br><small>Quem está começando e ainda escolhe fornecedor.</small></span>
+            </label>
+          </div>
+          <div id="c-ig-box">
+            <label class="check" for="c-ig">
+              <input id="c-ig" name="instagram" type="checkbox">
+              <span><b>+ Instagram de cada empresa</b> <span id="c-ig-preco">(+ R$ 50)</span><br>
+              <small>Só entram empresas com o perfil achado (Google Maps, site da empresa ou busca pelo nome), mais nota no Google e site.</small></span>
+            </label>
+          </div>
           <div>
             <label for="c-email">E-mail para receber a lista</label>
             <input id="c-email" name="email" type="email" placeholder="voce@empresa.com.br" autocomplete="email" required>
           </div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="c-website">Site</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p id="c-ess-aviso" class="aviso" style="display:none">Essencial: telefones sem teste de WhatsApp. Quer só números que atendem? Escolha um pacote com WhatsApp.</p>
           <button class="btn" type="submit" id="c-btn">Ir para o pagamento</button>
           <p class="erro" id="c-erro" role="alert"></p>
-          <p class="form-note">Pix ou cartão. O arquivo (CSV + Excel) chega no e-mail informado em até 1 dia útil depois da confirmação do pagamento.</p>
+          <p class="form-note">Pix ou cartão. A lista (CSV + Excel) chega no e-mail informado assim que o pagamento é confirmado.</p>
         </form>
         <aside class="resumo">
           <h3>Resumo do pedido</h3>
           <div class="linha"><span>Segmento</span><b id="r-nicho">—</b></div>
           <div class="linha"><span>Onde</span><b id="r-onde">—</b></div>
-          <div class="linha"><span>Empresas</span><b id="r-qtd">500</b></div>
+          <div class="linha"><span>Empresas</span><b id="r-qtd">400</b></div>
           <div class="linha"><span>Cobrança</span><b id="r-cobranca">uma vez</b></div>
           <div class="linha" style="display:block"><span>Neste recorte cabem</span>
-            <div id="r-cabe" style="font-size:13.5px;margin-top:4px">—</div></div>
-          <p id="r-aviso" style="font-size:13.5px;color:var(--accent-dark);margin:6px 0 0"></p>
-          <div class="total"><span>Total</span><strong id="r-total">R$ 47</strong></div>
-          <p>Telefones sem teste de WhatsApp. Só oferecemos o pacote que cabe no recorte; se mesmo assim faltar, você recebe todas e devolvemos a diferença proporcional. Nota fiscal de MEI.</p>
+            <div id="r-cabe" style="font-size:14px;margin-top:6px;line-height:1.7">Escolha a cidade (ou o estado, na Essencial).</div></div>
+          <p id="r-aviso" class="aviso" style="margin-top:10px"></p>
+          <div class="total"><span>Total</span><strong id="r-total">R$ 147</strong></div>
+          <p>Pagamento único, sem mensalidade. Nota fiscal de MEI. Só oferecemos os pacotes que cabem no recorte; se mesmo assim faltar, você recebe todas e devolvemos a diferença proporcional.</p>
         </aside>
       </div>
     </div>
   </section>
 
-
   <section id="duvidas">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-num">06 / dúvidas</div>
-        <div>
-          <h2>O que costumam perguntar antes de comprar.</h2>
-        </div>
+      <div class="cabeca reveal">
+        <span class="rotulo">Dúvidas</span>
+        <h2>O que costumam perguntar antes de comprar.</h2>
       </div>
       <div class="faq reveal">
-        <details>
+        <details class="q so-breve" open>
+          <summary>Quando sai o pacote com WhatsApp confirmado?</summary>
+          <p>Em breve. Ele já está pronto e entra assim que a checagem dos números for ligada. Peça a amostra grátis aqui embaixo: avisamos você por e-mail no lançamento. Enquanto isso, a Lista Essencial já está disponível.</p>
+        </details>
+        <details class="q">
           <summary>De onde vêm os dados?</summary>
-          <p>Da base aberta de CNPJ publicada pela Receita Federal, competência outubro de 2026 — 73,8 milhões de estabelecimentos, dos quais 28,4 milhões ativos. É dado público, o mesmo que qualquer pessoa pode baixar. O que você paga é o recorte, a limpeza e o formato prontos para uso.</p>
+          <p>Da base aberta de CNPJ publicada pela Receita Federal, competência novembro de 2026, atualizada todo mês. É dado público. O que você paga é o recorte, a limpeza (contador fora, sem repetidas), a checagem do WhatsApp e o formato pronto para usar.</p>
         </details>
-        <details>
-          <summary>Qual a diferença para uma lista comprada em marketplace?</summary>
-          <p>Marketplace revende a mesma lista para várias pessoas e costuma entregar dado de anos atrás. Aqui o recorte é feito no dia do pedido, sobre a competência mais recente, e você recebe amostra antes de pagar.</p>
+        <details class="q">
+          <summary>Como vocês sabem que o número tem WhatsApp?</summary>
+          <p>Antes de entregar, cada celular é consultado no próprio WhatsApp, sem mandar mensagem para ninguém. Só entra quem tem conta ativa. Se algum estiver sem WhatsApp na hora de usar, a gente troca.</p>
         </details>
-        <details>
-          <summary>Todos os contatos têm telefone e e-mail?</summary>
-          <p>Não. Na base inteira, 27,5 milhões de empresas ativas têm telefone e 25,5 milhões têm e-mail. Se o seu recorte exigir e-mail, a gente filtra só quem tem e diz o volume antes de você pagar.</p>
+        <details class="q">
+          <summary>Por que algumas empresas vêm sem e-mail ou telefone?</summary>
+          <p>Porque era do contador. Muitos escritórios de contabilidade cadastram o próprio contato em todos os clientes. Quando um telefone ou e-mail aparece em 5 ou mais empresas, ele sai da lista e a coluna "contato_obs" avisa. Mandar oferta para o contador queima a sua abordagem.</p>
         </details>
-        <details>
-          <summary>E se o recorte não tiver as empresas contratadas?</summary>
-          <p>Você paga proporcional ao que existe, ou recebe o valor de volta. A amostra existe justamente para isso: você confere o volume real antes de decidir.</p>
+        <details class="q">
+          <summary>Qual a diferença entre a Essencial e o pacote com WhatsApp?</summary>
+          <p>A Essencial é volume: a lista limpa, com telefone e e-mail como estão na Receita, sem teste. O pacote com WhatsApp traz só quem tem WhatsApp ativo, com o sócio, a mensagem pronta e o link da conversa. A tabela "Qual lista é para você?" mostra tudo lado a lado.</p>
         </details>
-        <details>
+        <details class="q">
+          <summary>E se a lista não servir?</summary>
+          <p>Você tem 7 dias de garantia: responda o e-mail da entrega dizendo que não serviu e devolvemos o valor.</p>
+        </details>
+        <details class="q">
+          <summary>E se a cidade não tiver empresas suficientes?</summary>
+          <p>O formulário mostra quantas empresas cabem no seu recorte e só oferece os pacotes que cabem. Se mesmo assim faltar, você recebe todas e devolvemos a diferença proporcional.</p>
+        </details>
+        <details class="q">
           <summary>Em quanto tempo chega?</summary>
-          <p>Amostra em até um dia útil. O arquivo completo, em até um dia útil depois da confirmação do pagamento. Recortes muito específicos podem levar dois dias — avisamos no pedido.</p>
+          <p>A amostra grátis chega em poucos minutos. A lista paga é gerada sozinha e sai no mesmo dia, assim que o pagamento é confirmado (o pacote de 2.500 em até 2 dias úteis).</p>
         </details>
-        <details>
-          <summary>Serve para disparo de e-mail em massa?</summary>
-          <p>Serve, e é o uso mais comum. Só lembre que a base traz o e-mail cadastrado na Receita: parte é caixa genérica (contato@, financeiro@). Se o seu objetivo é resposta, vale priorizar nome fantasia e telefone também.</p>
-        </details>
-        <details>
-          <summary>Posso pedir um recorte que não está nos pacotes?</summary>
-          <p>Pode. Descreva o que precisa no formulário — bairro específico, faixa de capital social, CNAE secundário, empresas abertas nos últimos 12 meses. A gente responde com o volume disponível e o preço.</p>
+        <details class="q">
+          <summary>Posso usar para disparo de e-mail?</summary>
+          <p>Pode. Só lembre que a base traz o e-mail cadastrado na Receita, e parte é caixa genérica (contato@, financeiro@). Se o seu objetivo é resposta, o WhatsApp com o nome do sócio costuma render mais.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section id="amostra">
+  <section id="amostra" class="escuro">
     <div class="wrap">
       <div class="cta-grid">
         <div>
-          <div class="sec-head" style="display:block">
-            <div class="sec-num" style="margin-bottom:20px">07 / amostra grátis</div>
-            <h2>Veja a lista antes de pagar por ela.</h2>
-            <p class="sec-sub">Diga o recorte que você precisa. Em até um dia útil você recebe 20 empresas reais, no mesmo formato do arquivo completo.</p>
-          </div>
-          <div class="direct">
+          <span class="rotulo">Amostra grátis</span>
+          <h2 style="margin-top:14px">Veja a lista antes de pagar por ela.</h2>
+          <p class="sub">Diga o segmento e a cidade. Em poucos minutos você recebe 20 empresas reais no seu e-mail, no mesmo formato do arquivo completo.<span class="so-breve"> E fica na lista para ser avisado quando o pacote com WhatsApp confirmado lançar.</span></p>
+          <div class="direto">
             <span>Prefere falar direto?</span>
             <a href="mailto:basenexo2@gmail.com?subject=Amostra%20gr%C3%A1tis%20-%20Base%20Nexo">basenexo2@gmail.com</a>
-            <span style="font-size:13.5px;color:#8A8377">Responda com cidade e segmento. Sem cadastro, sem formulário.</span>
+            <span style="font-size:14px">Responda com cidade e segmento. Sem cadastro.</span>
           </div>
         </div>
 
         <form id="pedido" novalidate>
           <div>
             <label for="nome">Seu nome</label>
-            <input id="nome" name="nome" type="text" placeholder="Paulo Rabelo" autocomplete="name" required>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
           </div>
           <div>
             <label for="email">E-mail</label>
@@ -730,8 +800,9 @@
               <option>ainda não sei</option>
             </select>
           </div>
-          <button class="btn" type="submit">Pedir minha amostra de 20 leads</button>
-          <p class="form-note">Abre seu programa de e-mail com tudo preenchido. Nada é armazenado neste site.</p>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="a-website">Site</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit">Quero minhas 20 empresas grátis</button>
+          <p class="form-note">Usamos seu e-mail só para mandar a amostra e responder. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
         </form>
       </div>
     </div>
@@ -741,14 +812,17 @@
 <footer>
   <div class="wrap foot">
     <div class="who">
-      <strong>base nexo</strong>
-      Listas de empresas a partir dos dados abertos de CNPJ da Receita Federal.<br>
+      <img src="img/logo-horizontal.svg" alt="Base Nexo" width="168" height="30">
+      Listas de empresas prontas para prospectar, a partir dos dados abertos de CNPJ da Receita Federal.<br>
       José Paulo de Almeida Rabelo Junior · MEI · CNPJ 67.720.152/0001-30 · São Luís, MA
     </div>
     <nav aria-label="Rodapé">
       <a href="#como">Como funciona</a>
+      <a href="listas/" class="so-ativo">Listas por cidade</a>
       <a href="#precos">Preços</a>
+      <a href="privacidade.html">Privacidade e LGPD</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="termos.html">Termos de uso</a>
       <a href="mailto:basenexo2@gmail.com">basenexo2@gmail.com</a>
     </nav>
   </div>
@@ -780,25 +854,36 @@
 
     var f = document.getElementById('pedido');
     if (f){
+      var msg = document.createElement('p');
+      msg.setAttribute('role', 'status');
+      msg.style.marginTop = '12px';
+      f.appendChild(msg);
       f.addEventListener('submit', function(ev){
         ev.preventDefault();
         if (!f.checkValidity()){ f.reportValidity(); return; }
-        var v = function(id){ return (document.getElementById(id).value || '').trim(); };
-        var assunto = 'Amostra grátis — ' + v('segmento') + ' em ' + v('cidade');
-        var corpo = [
-          'Nome: ' + v('nome'),
-          'E-mail: ' + v('email'),
-          'Cidade/estado: ' + v('cidade'),
-          'Segmento: ' + v('segmento'),
-          'Volume previsto: ' + v('volume'),
-          '',
-          'Quero receber a amostra de 20 leads deste recorte.'
-        ].join('\n');
-        var url = 'mailto:basenexo2@gmail.com'
-          + '?subject=' + encodeURIComponent(assunto)
-          + '&body=' + encodeURIComponent(corpo);
-        f.dataset.mailto = url;
-        window.location.href = url;
+        var v = function(id){ var el = document.getElementById(id); return ((el && el.value) || '').trim(); };
+        var dados = { nome: v('nome'), email: v('email'), cidade: v('cidade'),
+                      segmento: v('segmento'), volume: v('volume'), website: v('a-website') };
+        var botao = f.querySelector('button[type=submit]');
+        botao.disabled = true;
+        msg.textContent = 'Enviando...';
+        fetch('https://api.basenexo.com.br/amostra', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados)
+        }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+          .then(function(res){
+            if (!res.ok) throw new Error((res.j && res.j.erro) || 'falha');
+            var ativo = document.documentElement.getAttribute('data-whats') === 'ativo';
+            msg.textContent = 'Pronto. Em poucos minutos as 20 empresas chegam em ' + dados.email
+              + (ativo ? ', já com WhatsApp conferido' : '') + '. Olhe também a caixa de spam.';
+          })
+          .catch(function(){
+            // API fora do ar: cai no e-mail, que o mesmo robo atende
+            var url = 'mailto:basenexo2@gmail.com?subject=' + encodeURIComponent(dados.segmento + ' em ' + dados.cidade)
+              + '&body=' + encodeURIComponent('Quero a amostra de 20: ' + dados.segmento + ' em ' + dados.cidade);
+            msg.textContent = 'Não consegui enviar por aqui; abrindo o seu e-mail para pedir direto.';
+            window.location.href = url;
+          })
+          .then(function(){ botao.disabled = false; });
       });
     }
   })();
@@ -809,86 +894,165 @@
     var API = 'https://api.basenexo.com.br';
     var form = document.getElementById('pedido-compra');
     if (!form) return;
-    var PRECOS = { 'essencial:5000': 47, 'essencial:20000': 97, 'essencial:100000': 197,
-                   'mes:500': 97, 'mes:2000': 197 };
-    var ROTA = { essencial: '/essencial', mes: '/assinatura' };
+    var PRECOS = { 'unico:400': 147, 'unico:1000': 397, 'unico:2500': 697,
+                   'novas:300': 97, 'essencial:5000': 47, 'essencial:20000': 97,
+                   'essencial:100000': 197 };
+    var ROTA = { unico: '/pedido', novas: '/novas', essencial: '/essencial' };
+    // Estimativa do que cabe no recorte (regra unica, 30/11; recalibrar com as
+    // entregas registradas em base/entregas_medidas.csv):
+    //   Essencial = empresas ativas com telefone (4o numero de dados/contagens)
+    //   WhatsApp  = celulares x 75% (quem costuma passar na checagem)
+    //   Instagram = empresas ativas / 4,5 (testes de 30/11)
+    // O menor pacote de cada produto e sempre oferecido (com aviso); os maiores
+    // so quando cabem. Se faltar na entrega: devolucao proporcional.
+    var TAXA_WHATS = 0.75, DIV_IG = 4.5, MENOR = { unico: 400, essencial: 5000 };
+    var capAtual = null, igBloqueado = false;
+    // sem o chip so a Essencial vende (o resto aparece como "em breve")
+    var BREVE = document.documentElement.getAttribute('data-whats') !== 'ativo';
+    var vende = function(tipo){ return !BREVE || tipo === 'essencial'; };
+    var IG = { 'unico:400': 50, 'unico:1000': 100, 'unico:2500': 150 };
     var q = function(id){ return document.getElementById(id); };
-    var erro = q('c-erro'), btn = q('c-btn'), capAtual = null;
+    var erro = q('c-erro'), btn = q('c-btn');
 
     function reais(v){ return 'R$ ' + v.toLocaleString('pt-BR'); }
-    function num(n){ return Math.round(n).toLocaleString('pt-BR'); }
-    function semAcento(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }
     function planoAtual(){
       var partes = q('c-plano').value.split(':');
-      var ess = partes[0] === 'essencial';
-      return { tipo: partes[0], qtd: Number(partes[1]), valor: PRECOS[q('c-plano').value],
-               estado: ess && (partes[1] === '100000' || !q('c-cidade').value.trim()) };
-    }
-    // Essencial cabe no recorte? (empresas ativas com telefone, dados/contagens/UF.json)
-    function cabe(p, tel){
-      if (tel === null || p.tipo !== 'essencial') return true;
-      if (p.qtd === 100000) return !(p.estado && tel <= 20000);
-      return p.qtd <= 5000 || tel >= p.qtd;
-    }
-    var cacheUF = {};
-    function quadro(p){
-      var uf = q('c-uf').value, cidade = semAcento(q('c-cidade').value || '');
-      var box = q('r-cabe'), aviso = q('r-aviso');
-      capAtual = null; aviso.textContent = '';
-      if (p.tipo !== 'essencial' || (!cidade && !p.estado)){ box.textContent = '—'; return; }
-      var usar = function(dados){
-        var nicho = q('c-nicho').value, tel = null;
-        if (dados && p.estado){
-          tel = 0;
-          Object.keys(dados).forEach(function(c){ var x = dados[c][nicho]; if (x) tel += x.length > 3 ? x[3] : x[0]; });
-        } else if (dados && dados[cidade] && dados[cidade][nicho]){
-          var x = dados[cidade][nicho]; tel = x.length > 3 ? x[3] : x[0];
-        }
-        if (tel === null){ box.textContent = 'Sem contagem para este recorte; a entrega confere na hora.'; return; }
-        capAtual = tel;
-        box.textContent = '~' + num(tel) + ' empresas ativas com telefone';
-        var sel = q('c-plano');
-        Array.prototype.forEach.call(sel.options, function(o){
-          if (!o.dataset.texto) o.dataset.texto = o.textContent;
-          var partes = o.value.split(':');
-          var ok = cabe({ tipo: partes[0], qtd: Number(partes[1]), estado: p.estado }, tel);
-          o.disabled = !ok;
-          o.textContent = o.dataset.texto + (ok ? '' : ' (não cabe neste recorte)');
-        });
-        if (sel.options[sel.selectedIndex].disabled){ sel.value = 'essencial:5000'; atualiza(); return; }
-        if (tel < p.qtd && !(p.qtd === 100000))
-          aviso.textContent = 'Este recorte deve ter ~' + num(tel) + '. Você recebe todas e devolvemos a diferença proporcional.';
-      };
-      if (cacheUF[uf] !== undefined){ usar(cacheUF[uf]); return; }
-      fetch('dados/contagens/' + uf + '.json').then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){ cacheUF[uf] = d; usar(d); }).catch(function(){ cacheUF[uf] = null; usar(null); });
+      var chave = q('c-plano').value, extra = IG[chave] || 0;
+      var ig = Boolean(extra) && q('c-ig').checked;
+      var estado = partes[0] === 'essencial' && (partes[1] === '100000' || !q('c-cidade').value.trim());
+      return { tipo: partes[0], qtd: Number(partes[1]), instagram: ig, estado: estado,
+               semMei: q('c-smei').checked,
+               recentes: partes[0] !== 'novas' && q('c-rec').checked,
+               valor: PRECOS[chave] + (ig ? extra : 0) };
     }
     function atualiza(){
       var p = planoAtual();
       var nicho = q('c-nicho');
       q('r-nicho').textContent = nicho.options[nicho.selectedIndex].text;
-      var cidade = q('c-cidade').value.trim(), ess = p.tipo === 'essencial';
+      var cidade = q('c-cidade').value.trim();
+      var ess = p.tipo === 'essencial';
       q('r-onde').textContent = p.estado ? 'Estado inteiro / ' + q('c-uf').value
         : (cidade ? cidade + ' / ' + q('c-uf').value : q('c-uf').value);
-      q('r-qtd').textContent = (p.qtd === 100000 ? 'até ' : '') + p.qtd.toLocaleString('pt-BR');
+      q('r-qtd').textContent = (p.qtd === 100000 ? 'até ' : '') + p.qtd.toLocaleString('pt-BR')
+        + (p.instagram ? ' + Instagram' : '') + (ess ? ' (Essencial)' : '');
       // Essencial: cidade opcional (vazia = estado); 100 mil = sempre estado inteiro
       q('c-cidade').required = !ess;
       q('c-cidade').disabled = ess && p.qtd === 100000;
       q('c-cidade-dica').style.display = ess ? '' : 'none';
-      q('r-cobranca').textContent = p.tipo === 'mes' ? 'todo mês' : 'uma vez';
-      q('r-total').textContent = reais(p.valor) + (p.tipo === 'mes' ? '/mês' : '');
-      btn.textContent = 'Ir para o pagamento · ' + reais(p.valor) + (p.tipo === 'mes' ? '/mês' : '');
+      q('c-ess-aviso').style.display = ess ? '' : 'none';
+      var extra = IG[q('c-plano').value];
+      q('c-ig-box').style.display = extra ? '' : 'none';
+      if (extra) q('c-ig-preco').textContent = '(+ ' + reais(extra) + ')';
+      q('c-rec-box').style.display = p.tipo !== 'novas' ? '' : 'none';
       quadro(p);
+      q('r-cobranca').textContent = p.tipo === 'novas' ? 'todo mês' : 'uma vez';
+      q('r-total').textContent = reais(p.valor) + (p.tipo === 'novas' ? '/mês' : '');
+      btn.textContent = 'Ir para o pagamento · ' + reais(p.valor) + (p.tipo === 'novas' ? '/mês' : '');
     }
-    ['c-nicho','c-plano','c-cidade','c-uf'].forEach(function(id){
+    // quadro "neste recorte cabem": le dados/contagens/UF.json (paginas_seo.py),
+    // [ativas, com celular, abertas em 12 meses, com telefone] por cidade e nicho
+    var cacheUF = {};
+    function semAcento(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+    function num(n){ return Math.round(n).toLocaleString('pt-BR'); }
+    function capacidade(l, recentes){
+      var ativas = l[0], cel = l[1], tel = l.length > 3 ? l[3] : l[0];
+      // "abertas em 12 meses": aplica a mesma proporcao de celular e telefone
+      var f = recentes && ativas ? l[2] / ativas : 1;
+      return { ess: tel * f, whats: cel * f * TAXA_WHATS, ig: ativas * f / DIV_IG };
+    }
+    function cabe(tipo, qtd, cap, instagram, estado){
+      if (!cap || tipo === 'novas') return true;
+      if (tipo === 'essencial')
+        // estado inteiro ("ate 100 mil") so vale a pena se o estado passa de 20 mil
+        return qtd === 100000 ? !(estado && cap.ess <= 20000) : (qtd <= MENOR.essencial || cap.ess >= qtd);
+      if (qtd <= MENOR.unico) return true;
+      return instagram ? cap.ig >= qtd : cap.whats >= qtd;
+    }
+    function marcaPlanos(cap, estado){
+      // pacote que nao cabe fica desativado; se o escolhido sair, volta ao maior que cabe
+      var sel = q('c-plano'), atual = sel.options[sel.selectedIndex];
+      Array.prototype.forEach.call(sel.options, function(o){
+        if (!o.dataset.texto) o.dataset.texto = o.textContent;
+        var partes = o.value.split(':');
+        var aVenda = vende(partes[0]);
+        var ok = aVenda && cabe(partes[0], Number(partes[1]), cap, false, estado);
+        o.disabled = !ok;
+        o.textContent = o.dataset.texto + (!aVenda ? ' (em breve)' : (ok ? '' : ' (não cabe neste recorte)'));
+      });
+      if (atual.disabled){
+        var tipo = atual.value.split(':')[0];
+        var irmaos = Array.prototype.filter.call(sel.options, function(o){
+          return !o.disabled && o.value.split(':')[0] === tipo; });
+        if (irmaos.length) sel.value = irmaos[irmaos.length - 1].value;
+        else sel.value = 'essencial:5000';
+      }
+    }
+    function quadro(p){
+      var uf = q('c-uf').value, cidade = semAcento(q('c-cidade').value || '');
+      var box = q('r-cabe'), aviso = q('r-aviso');
+      var estado = p.estado;
+      capAtual = null; igBloqueado = false; aviso.textContent = '';
+      if (!cidade && !estado){
+        box.textContent = 'Escolha a cidade (ou o estado, na Essencial).';
+        marcaPlanos(null, false);
+        return;
+      }
+      var usar = function(dados){
+        var nicho = q('c-nicho').value, l = null;
+        if (estado && dados){
+          l = [0, 0, 0, 0];
+          Object.keys(dados).forEach(function(c){
+            var x = dados[c][nicho];
+            if (x) for (var i = 0; i < 4; i++) l[i] += (i < x.length ? x[i] : x[0]);
+          });
+        } else if (dados && dados[cidade]) {
+          l = dados[cidade][nicho] || null;
+        }
+        if (!l){ box.textContent = 'Sem contagem para este recorte; a entrega confere na hora.'; marcaPlanos(null, false); return; }
+        var cap = capAtual = capacidade(l, p.recentes);
+        box.innerHTML = 'Essencial: ~' + num(cap.ess) + ' empresas' + (BREVE ? '' : '<br>Com WhatsApp: ~' + num(cap.whats)
+          + '<br>Com Instagram: ~' + num(cap.ig));
+        marcaPlanos(cap, estado);
+        var p2 = planoAtual();  // o plano pode ter mudado em marcaPlanos
+        // Instagram: no 1.000 e no 2.500 so se couber; no 400 vai com aviso
+        var igBox = q('c-ig');
+        var igCabe = p2.tipo !== 'unico' || cabe('unico', p2.qtd, cap, true, false);
+        igBox.disabled = !igCabe;
+        if (!igCabe && igBox.checked){ igBox.checked = false; igBloqueado = true; }
+        if (!igCabe)
+          aviso.textContent = 'Instagram para ' + num(p2.qtd) + ' não cabe neste recorte (~' + num(cap.ig)
+            + ' com perfil). Escolha 400 com Instagram ou uma cidade maior.';
+        var alvo = p2.tipo === 'essencial' ? cap.ess : (p2.instagram ? cap.ig : cap.whats);
+        if (p2.tipo !== 'novas' && alvo < p2.qtd && !(p2.tipo === 'essencial' && p2.qtd === 100000))
+          aviso.textContent = 'Este recorte deve ter ~' + num(alvo) + '. Você recebe todas e devolvemos a diferença proporcional.';
+        if (p2.qtd !== p.qtd) atualiza();
+      };
+      if (cacheUF[uf] !== undefined){ usar(cacheUF[uf]); return; }
+      fetch('dados/contagens/' + uf + '.json').then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ cacheUF[uf] = d; usar(d); }).catch(function(){ cacheUF[uf] = null; usar(null); });
+    }
+    ['c-nicho','c-plano','c-cidade','c-uf','c-ig','c-smei','c-rec'].forEach(function(id){
       q(id).addEventListener('input', atualiza);
       q(id).addEventListener('change', atualiza);
     });
+    // vindo de uma pagina /listas/: ?nicho=&cidade=&uf= ja preenchem o pedido
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('nicho') && q('c-nicho').querySelector('option[value="' + params.get('nicho') + '"]'))
+      q('c-nicho').value = params.get('nicho');
+    if (params.get('cidade')) q('c-cidade').value = params.get('cidade').split(',')[0].trim();
+    if (params.get('uf') && q('c-uf').querySelector('option[value="' + params.get('uf') + '"]'))
+      q('c-uf').value = params.get('uf');
+    ['segmento', 'cidade'].forEach(function(k){
+      var el = document.getElementById(k);
+      if (el && params.get(k) && !el.value) el.value = params.get(k);
+    });
+    if (BREVE && !vende(q('c-plano').value.split(':')[0])) q('c-plano').value = 'essencial:5000';
+    marcaPlanos(null, false);
     atualiza();
 
-    document.querySelectorAll('[data-plano]').forEach(function(a){
+    document.querySelectorAll('[data-qtd],[data-plano]').forEach(function(a){
       a.addEventListener('click', function(){
-        q('c-plano').value = a.getAttribute('data-plano');
+        q('c-plano').value = a.getAttribute('data-plano') || ('unico:' + a.getAttribute('data-qtd'));
         atualiza();
       });
     });
@@ -898,7 +1062,11 @@
       erro.textContent = '';
       if (!form.checkValidity()){ form.reportValidity(); return; }
       var p = planoAtual();
-      if (capAtual !== null && !cabe(p, capAtual)){
+      if (!vende(p.tipo)){
+        erro.textContent = 'Esse pacote ainda não está à venda. Escolha a Lista Essencial ou peça a amostra grátis.';
+        return;
+      }
+      if (capAtual && !cabe(p.tipo, p.qtd, capAtual, p.instagram, p.estado)){
         erro.textContent = 'Esse pacote não cabe neste recorte. Escolha um menor ou outra cidade.';
         return;
       }
@@ -907,9 +1075,13 @@
         cidade: p.estado ? '' : q('c-cidade').value.trim(),
         uf: q('c-uf').value,
         qtd: p.qtd,
+        instagram: p.instagram,
+        semMei: p.semMei,
+        recentes: p.recentes,
         nome: q('c-nome').value.trim(),
         email: q('c-email').value.trim(),
-        cpfCnpj: q('c-cpf').value.replace(/\D/g, '')
+        cpfCnpj: q('c-cpf').value.replace(/\D/g, ''),
+        website: (q('c-website') || {}).value || ''
       };
       if (dados.cpfCnpj.length !== 11 && dados.cpfCnpj.length !== 14){
         erro.textContent = 'Informe um CPF (11 dígitos) ou CNPJ (14 dígitos).';
@@ -918,7 +1090,7 @@
       }
       btn.disabled = true;
       var antes = btn.textContent;
-      btn.textContent = p.tipo === 'mes' ? 'Criando a assinatura...' : 'Gerando o pagamento...';
+      btn.textContent = p.tipo === 'novas' ? 'Criando a assinatura...' : 'Gerando o pagamento...';
       fetch(API + ROTA[p.tipo], {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

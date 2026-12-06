@@ -605,6 +605,7 @@
           <a href="#comprar" data-plano="verificada:3000"><span><b>R$ 2.250</b><span>3.000</span></span><i aria-hidden="true">→</i></a>
         </div>
         <p class="pay-note so-ativo" style="margin-top:12px"><b>Com WhatsApp confirmado também (R$ 1,10 por empresa).</b> E-mail e WhatsApp confirmados, de 150 a 1.000 empresas.</p>
+        <p class="pay-note" style="margin-top:12px"><b>Com Instagram também (R$ 1,10 por empresa).</b> E-mail confirmado e o perfil do Instagram achado (Google Maps, site da empresa ou busca pelo nome), com nota e site do Google. 150 por R$ 165 ou 300 por R$ 330, entrega em até 48 horas.</p>
       </div>
     </div>
   </section>
@@ -670,6 +671,8 @@
                 <option value="verificadawa:300">Verificada: 300 com e-mail e WhatsApp confirmados · R$ 330</option>
                 <option value="verificadawa:500">Verificada: 500 com e-mail e WhatsApp confirmados · R$ 550</option>
                 <option value="verificadawa:1000">Verificada: 1.000 com e-mail e WhatsApp confirmados · R$ 1.100</option>
+                <option value="verificadaig:150">Verificada: 150 com e-mail confirmado e Instagram · R$ 165</option>
+                <option value="verificadaig:300">Verificada: 300 com e-mail confirmado e Instagram · R$ 330</option>
               </select>
             </div>
           </div>
@@ -946,9 +949,11 @@
                    'verificada:150': 112.5, 'verificada:300': 225, 'verificada:500': 375,
                    'verificada:1000': 750, 'verificada:2000': 1500, 'verificada:3000': 2250,
                    'verificadawa:150': 165, 'verificadawa:300': 330, 'verificadawa:500': 550,
-                   'verificadawa:1000': 1100 };
+                   'verificadawa:1000': 1100, 'verificadaig:150': 165, 'verificadaig:300': 330 };
     // Lista Verificada: cabe o pacote ate 70% das empresas da Essencial (mesma conta do Worker)
     var FATOR_VERIFICADA = 0.7;
+    // com Instagram: so ~1 em 4 com e-mail confirmado tem perfil achado (0,7 x 0,25)
+    var FATOR_VERIFICADA_IG = 0.18;
     // Essencial (02/12): preco pelo tamanho do recorte, o cliente leva todas (sem devolucao).
     // O Worker refaz a mesma conta; o numero aqui e so para mostrar.
     var FAIXAS_ESS = [[1000, 27], [5000, 47], [20000, 77], [100000, 97], [2000000, 147]];
@@ -972,7 +977,8 @@
       return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : 'Estado inteiro / ' + l[0];
     }
     var ROTA = { unico: '/pedido', novas: '/novas', essencial: '/essencial',
-                 verificada: '/verificada', verificadawa: '/verificada' };
+                 verificada: '/verificada', verificadawa: '/verificada',
+                 verificadaig: '/verificada' };
     // Estimativa do que cabe no recorte (regra unica, 30/11; recalibrar com as
     // entregas registradas em base/entregas_medidas.csv):
     //   Essencial = empresas ativas com telefone (4o numero de dados/contagens)
@@ -984,7 +990,7 @@
     var capAtual = null, igBloqueado = false;
     // sem o chip so a Essencial vende (o resto aparece como "em breve")
     var BREVE = document.documentElement.getAttribute('data-whats') !== 'ativo';
-    var vende = function(tipo){ return !BREVE || tipo === 'essencial' || tipo === 'verificada'; };
+    var vende = function(tipo){ return !BREVE || tipo === 'essencial' || tipo === 'verificada' || tipo === 'verificadaig'; };
     var IG = { 'unico:400': 50, 'unico:1000': 100, 'unico:2500': 150 };
     var q = function(id){ return document.getElementById(id); };
     var erro = q('c-erro'), btn = q('c-btn');
@@ -993,13 +999,13 @@
     function planoAtual(){
       var partes = q('c-plano').value.split(':');
       var chave = q('c-plano').value, extra = IG[chave] || 0;
-      var ig = Boolean(extra) && q('c-ig').checked;
+      var ig = (Boolean(extra) && q('c-ig').checked) || partes[0] === 'verificadaig';
       var ess = partes[0] === 'essencial';
       var estado = ess && (!q('c-cidade').value.trim() || ufsEss().indexOf('+') >= 0 || ufsEss() === 'BR');
       return { tipo: partes[0], qtd: ess ? (essN || 0) : Number(partes[1]), instagram: ig, estado: estado,
                semMei: q('c-smei').checked,
                recentes: partes[0] !== 'novas' && q('c-rec').checked,
-               valor: ess ? (essPreco || PRECOS[chave]) : PRECOS[chave] + (ig ? extra : 0) };
+               valor: ess ? (essPreco || PRECOS[chave]) : PRECOS[chave] + (ig && extra ? extra : 0) };
     }
     function atualiza(){
       var p = planoAtual();
@@ -1044,6 +1050,8 @@
     function cabe(tipo, qtd, cap, instagram, estado){
       if (!cap || tipo === 'novas') return true;
       if (tipo === 'essencial') return true;  // leva todas do recorte, o preco acompanha
+      if (tipo === 'verificadaig')
+        return qtd <= cap.ess * FATOR_LIMPEZA * FATOR_VERIFICADA_IG;
       if (tipo === 'verificada' || tipo === 'verificadawa')
         return qtd <= cap.ess * FATOR_LIMPEZA * FATOR_VERIFICADA;
       if (qtd <= MENOR.unico) return true;

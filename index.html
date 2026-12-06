@@ -590,6 +590,21 @@
           <a href="#comprar" data-plano="essencial:auto"><span><b>R$ 97</b><span>até 100.000</span></span><i aria-hidden="true">→</i></a>
           <a href="#comprar" data-plano="essencial:auto"><span><b>R$ 147</b><span>acima disso, até o Brasil inteiro</span></span><i aria-hidden="true">→</i></a>
         </div>
+
+        <div class="ess-cabeca" id="verificada">
+          <div>
+            <h3>Lista Verificada <span class="breve" style="background:var(--verde-fundo);color:var(--verde);vertical-align:middle">disponível</span></h3>
+            <p>Só empresas com o e-mail confirmado: antes de entregar, conferimos cada endereço no servidor de e-mail da empresa, e só fica quem existe. Sem o contato do contador, com o sócio e com o arquivo pronto para importar no HubSpot, no Pipedrive ou no RD Station. E-mail que voltar em até 30 dias, a gente troca. R$ 0,75 por empresa, entrega em até 24 horas.</p>
+          </div>
+        </div>
+        <div class="ess">
+          <a href="#comprar" data-plano="verificada:150"><span><b>R$ 112,50</b><span>150 com e-mail confirmado</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="verificada:300"><span><b>R$ 225</b><span>300</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="verificada:500"><span><b>R$ 375</b><span>500</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="verificada:1000"><span><b>R$ 750</b><span>1.000</span></span><i aria-hidden="true">→</i></a>
+          <a href="#comprar" data-plano="verificada:3000"><span><b>R$ 2.250</b><span>3.000</span></span><i aria-hidden="true">→</i></a>
+        </div>
+        <p class="pay-note so-ativo" style="margin-top:12px"><b>Com WhatsApp confirmado também (R$ 1,10 por empresa).</b> E-mail e WhatsApp confirmados, de 150 a 1.000 empresas.</p>
       </div>
     </div>
   </section>
@@ -645,6 +660,16 @@
                 <option value="unico:2500">2.500 com WhatsApp · R$ 697</option>
                 <option value="novas:300">Empresas novas todo mês · R$ 97/mês</option>
                 <option value="essencial:auto">Lista Essencial: todas do recorte · a partir de R$ 27</option>
+                <option value="verificada:150">Verificada: 150 com e-mail confirmado · R$ 112,50</option>
+                <option value="verificada:300">Verificada: 300 com e-mail confirmado · R$ 225</option>
+                <option value="verificada:500">Verificada: 500 com e-mail confirmado · R$ 375</option>
+                <option value="verificada:1000">Verificada: 1.000 com e-mail confirmado · R$ 750</option>
+                <option value="verificada:2000">Verificada: 2.000 com e-mail confirmado · R$ 1.500</option>
+                <option value="verificada:3000">Verificada: 3.000 com e-mail confirmado · R$ 2.250</option>
+                <option value="verificadawa:150">Verificada: 150 com e-mail e WhatsApp confirmados · R$ 165</option>
+                <option value="verificadawa:300">Verificada: 300 com e-mail e WhatsApp confirmados · R$ 330</option>
+                <option value="verificadawa:500">Verificada: 500 com e-mail e WhatsApp confirmados · R$ 550</option>
+                <option value="verificadawa:1000">Verificada: 1.000 com e-mail e WhatsApp confirmados · R$ 1.100</option>
               </select>
             </div>
           </div>
@@ -917,7 +942,13 @@
     var form = document.getElementById('pedido-compra');
     if (!form) return;
     var PRECOS = { 'unico:400': 147, 'unico:1000': 397, 'unico:2500': 697,
-                   'novas:300': 97, 'essencial:auto': 27 };
+                   'novas:300': 97, 'essencial:auto': 27,
+                   'verificada:150': 112.5, 'verificada:300': 225, 'verificada:500': 375,
+                   'verificada:1000': 750, 'verificada:2000': 1500, 'verificada:3000': 2250,
+                   'verificadawa:150': 165, 'verificadawa:300': 330, 'verificadawa:500': 550,
+                   'verificadawa:1000': 1100 };
+    // Lista Verificada: cabe o pacote ate 70% das empresas da Essencial (mesma conta do Worker)
+    var FATOR_VERIFICADA = 0.7;
     // Essencial (02/12): preco pelo tamanho do recorte, o cliente leva todas (sem devolucao).
     // O Worker refaz a mesma conta; o numero aqui e so para mostrar.
     var FAIXAS_ESS = [[1000, 27], [5000, 47], [20000, 77], [100000, 97], [2000000, 147]];
@@ -940,7 +971,8 @@
       var l = u.split('+');
       return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : 'Estado inteiro / ' + l[0];
     }
-    var ROTA = { unico: '/pedido', novas: '/novas', essencial: '/essencial' };
+    var ROTA = { unico: '/pedido', novas: '/novas', essencial: '/essencial',
+                 verificada: '/verificada', verificadawa: '/verificada' };
     // Estimativa do que cabe no recorte (regra unica, 30/11; recalibrar com as
     // entregas registradas em base/entregas_medidas.csv):
     //   Essencial = empresas ativas com telefone (4o numero de dados/contagens)
@@ -952,12 +984,12 @@
     var capAtual = null, igBloqueado = false;
     // sem o chip so a Essencial vende (o resto aparece como "em breve")
     var BREVE = document.documentElement.getAttribute('data-whats') !== 'ativo';
-    var vende = function(tipo){ return !BREVE || tipo === 'essencial'; };
+    var vende = function(tipo){ return !BREVE || tipo === 'essencial' || tipo === 'verificada'; };
     var IG = { 'unico:400': 50, 'unico:1000': 100, 'unico:2500': 150 };
     var q = function(id){ return document.getElementById(id); };
     var erro = q('c-erro'), btn = q('c-btn');
 
-    function reais(v){ return 'R$ ' + v.toLocaleString('pt-BR'); }
+    function reais(v){ return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
     function planoAtual(){
       var partes = q('c-plano').value.split(':');
       var chave = q('c-plano').value, extra = IG[chave] || 0;
@@ -1012,6 +1044,8 @@
     function cabe(tipo, qtd, cap, instagram, estado){
       if (!cap || tipo === 'novas') return true;
       if (tipo === 'essencial') return true;  // leva todas do recorte, o preco acompanha
+      if (tipo === 'verificada' || tipo === 'verificadawa')
+        return qtd <= cap.ess * FATOR_LIMPEZA * FATOR_VERIFICADA;
       if (qtd <= MENOR.unico) return true;
       return instagram ? cap.ig >= qtd : cap.whats >= qtd;
     }
@@ -1088,7 +1122,9 @@
         var cap = capAtual = capacidade(l, p.recentes);
         essN = Math.round(cap.ess * FATOR_LIMPEZA);
         essPreco = faixaEss(essN)[1];
-        box.innerHTML = 'Essencial: ~' + num(essN) + ' empresas' + (BREVE ? '' : '<br>Com WhatsApp: ~' + num(cap.whats)
+        box.innerHTML = 'Essencial: ~' + num(essN) + ' empresas'
+          + '<br>Verificada (e-mail confirmado): até ~' + num(essN * FATOR_VERIFICADA)
+          + (BREVE ? '' : '<br>Com WhatsApp: ~' + num(cap.whats)
           + '<br>Com Instagram: ~' + num(cap.ig)) + '<br><small>já sem as que só tinham o contato do contador</small>';
         marcaPlanos(cap, estado);
         mostraPrecoEss();
@@ -1157,6 +1193,7 @@
         instagram: p.instagram,
         semMei: p.semMei,
         recentes: p.recentes,
+        whats: p.tipo === 'verificadawa',
         nome: q('c-nome').value.trim(),
         email: q('c-email').value.trim(),
         cpfCnpj: q('c-cpf').value.replace(/\D/g, ''),
